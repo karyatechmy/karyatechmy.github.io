@@ -191,8 +191,7 @@
         "cta-title": "Berminat Menyertai Demo Day Tertutup atau Pemadanan R&D?",
         "cta-desc":
           "Kami mengalu-alukan CTO, pasukan perolehan korporat, agensi geran, dan penyelidik universiti untuk meninjau kohort projek KaryaTech yang telah disaring oleh MOSC.",
-        "cta-btn-1": "Hubungi Melalui E-mel",
-        "cta-btn-2": "Repositori GitHub",
+        "cta-qr-label": "IMBAS KE GROUP WHATSAPP",
       },
       html: {
         "hero-title":
@@ -300,8 +299,7 @@
         "cta-title": "Interested in Joining Closed Demo Day or R&D Matching?",
         "cta-desc":
           "We welcome CTOs, corporate procurement teams, grant agencies, and university researchers to review KaryaTech project cohorts vetted by MOSC.",
-        "cta-btn-1": "Contact via Email",
-        "cta-btn-2": "GitHub Repository",
+        "cta-qr-label": "SCAN TO JOIN WHATSAPP GROUP",
       },
       html: {
         "hero-title":

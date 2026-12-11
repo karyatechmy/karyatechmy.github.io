@@ -924,6 +924,34 @@ a {
   flex-shrink: 0;
 }
 
+.cta-qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem;
+  background: #ffffff;
+  border: 1px solid var(--royal-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.cta-qr-card img {
+  display: block;
+  width: 156px;
+  height: 156px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.cta-qr-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--royal);
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
