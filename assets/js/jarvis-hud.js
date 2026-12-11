@@ -187,7 +187,6 @@
         "g2-title": "Kejelasan Hak Milik (IP & Lesen)",
         "g3-badge": "KRITERIA 03",
         "g3-title": "Bukti Konsep Fizikal / Digital",
-        "sec4-title": "Identiti Rasmi KaryaTech Community",
         "cta-title": "Berminat Menyertai Demo Day Tertutup atau Pemadanan R&D?",
         "cta-desc":
           "Kami mengalu-alukan CTO, pasukan perolehan korporat, agensi geran, dan penyelidik universiti untuk meninjau kohort projek KaryaTech yang telah disaring oleh MOSC.",
@@ -228,8 +227,6 @@
           "Kod yang dijana AI telah disemak dan mematuhi lesen sumber terbuka yang ditetapkan oleh <strong>MOSC</strong> (MIT / Apache 2.0) tanpa melanggar hak cipta pihak ketiga.",
         "g3-desc":
           "Berfungsi secara <em>end-to-end</em> semasa sesi demo langsung (<em>live demo</em>), bukan sekadar slaid pembentangan atau reka bentuk UI (<em>mockup</em>).",
-        "sec4-desc":
-          "Direka berteraskan motif <em>Wau Bulan Tech</em> dengan palet warna rasmi yang mencerminkan ketepatan kejuruteraan, keberanian inovasi, dan kejelasan korporat.",
       },
     },
     en: {
@@ -295,7 +292,6 @@
         "g2-title": "Clear Ownership (IP & Licensing)",
         "g3-badge": "CRITERION 03",
         "g3-title": "Physical / Digital Proof of Concept",
-        "sec4-title": "Official KaryaTech Community Identity",
         "cta-title": "Interested in Joining Closed Demo Day or R&D Matching?",
         "cta-desc":
           "We welcome CTOs, corporate procurement teams, grant agencies, and university researchers to review KaryaTech project cohorts vetted by MOSC.",
@@ -335,8 +331,6 @@
           "AI-generated code is audited and complies with open-source licenses set by <strong>MOSC</strong> (MIT / Apache 2.0) without infringing third-party copyrights.",
         "g3-desc":
           "Works <em>end-to-end</em> during a <em>live demo</em> session—not merely slide decks or static UI <em>mockups</em>.",
-        "sec4-desc":
-          "Crafted around the <em>Wau Bulan Tech</em> motif with an official color palette reflecting engineering precision, bold innovation, and corporate clarity.",
       },
     },
   };
