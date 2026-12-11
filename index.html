@@ -33,10 +33,10 @@
       </a>
 
       <nav class="nav-desktop" aria-label="Navigasi Utama">
-        <a href="#pipeline">Pipeline 4 Fasa</a>
-        <a href="#tracks">Trek Industri &amp; R&amp;D</a>
-        <a href="#gatekeeping">Saringan IP</a>
-        <a href="#brand">Identiti</a>
+        <a href="index.html#pipeline" data-shared-i18n="nav-pipeline">Pipeline 4 Fasa</a>
+        <a href="index.html#tracks" data-shared-i18n="nav-tracks">Trek Industri &amp; R&amp;D</a>
+        <a href="events.html" data-shared-i18n="nav-events">Events</a>
+        <a href="stories.html" data-shared-i18n="nav-stories">Stories</a>
       </nav>
 
       <div class="header-actions">
@@ -44,7 +44,10 @@
           <span class="status-dot" aria-hidden="true"></span>
           <span class="mono">SYS: READY</span>
         </div>
-        <a href="#partner-cta" class="btn btn-primary btn-sm">Demo Day &amp; Dana</a>
+        <div class="lang-switch" role="group" aria-label="Pilihan Bahasa">
+          <button type="button" class="lang-btn is-active" data-lang="my">BM</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
         <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu navigasi">
           <span></span><span></span><span></span>
         </button>
@@ -53,11 +56,10 @@
 
     <!-- Mobile Drawer -->
     <nav class="nav-mobile" id="mobile-menu" aria-label="Navigasi Mudah Alih" hidden>
-      <a href="#pipeline">Pipeline 4 Fasa</a>
-      <a href="#tracks">Trek Industri &amp; R&amp;D</a>
-      <a href="#gatekeeping">Saringan IP &amp; Kualiti</a>
-      <a href="#brand">Identiti Jenama</a>
-      <a href="#partner-cta" class="btn btn-primary">Hubungi / Demo Day</a>
+      <a href="index.html#pipeline" data-shared-i18n="nav-pipeline">Pipeline 4 Fasa</a>
+      <a href="index.html#tracks" data-shared-i18n="nav-tracks">Trek Industri &amp; R&amp;D</a>
+      <a href="events.html" data-shared-i18n="nav-events">Events</a>
+      <a href="stories.html" data-shared-i18n="nav-stories">Stories</a>
     </nav>
   </header>
 
@@ -70,36 +72,36 @@
           <div class="eyebrow-badge">
             <span class="mono">KARYATECH // MOSC TECHNICAL GOVERNANCE</span>
           </div>
-          <h1>
+          <h1 data-i18n-html="hero-title">
             Dari <span class="text-royal">Vibe Coding</span> ke
             <span class="text-underline">Aset Industri</span> &amp; Geran R&amp;D.
           </h1>
-          <p class="hero-lead">
+          <p class="hero-lead" data-i18n-html="hero-lead">
             <strong>KaryaTech</strong> menstrukturkan projek AI, SaaS, dan perkakasan IoT komuniti melalui rangka kerja <strong>4 Fasa berdisiplin</strong>—mengubah prototaip pantas menjadi produk teruji untuk <strong>pengambilalihan industri (M&amp;A)</strong> atau <strong>geran pra-pengkomersialan universiti &amp; kerajaan</strong>.
           </p>
 
           <div class="hero-cta">
-            <a href="#pipeline" class="btn btn-primary btn-lg">Teroka Pipeline 4 Fasa</a>
-            <a href="#partner-cta" class="btn btn-outline btn-lg">Akses Demo Day Tertutup</a>
+            <a href="#pipeline" class="btn btn-primary btn-lg" data-i18n="hero-cta-1">Teroka Pipeline 4 Fasa</a>
+            <a href="#partner-cta" class="btn btn-outline btn-lg" data-i18n="hero-cta-2">Akses Demo Day Tertutup</a>
           </div>
 
           <!-- Key Telemetry Strip -->
           <dl class="telemetry-strip" aria-label="Metrik Teras KaryaTech">
             <div class="telemetry-item">
-              <dt class="mono">STRUKTUR</dt>
-              <dd>4 Fasa Terkawal</dd>
+              <dt class="mono" data-i18n="tel-1-k">STRUKTUR</dt>
+              <dd data-i18n="tel-1-v">4 Fasa Terkawal</dd>
             </div>
             <div class="telemetry-item">
-              <dt class="mono">LALUAN KOMERSIAL</dt>
-              <dd>2 Trek (Industri &amp; R&amp;D)</dd>
+              <dt class="mono" data-i18n="tel-2-k">LALUAN KOMERSIAL</dt>
+              <dd data-i18n="tel-2-v">2 Trek (Industri &amp; R&amp;D)</dd>
             </div>
             <div class="telemetry-item">
-              <dt class="mono">TAHAP KESEDIAAN</dt>
+              <dt class="mono" data-i18n="tel-3-k">TAHAP KESEDIAAN</dt>
               <dd>TRL 3–4 → TRL 6–7</dd>
             </div>
             <div class="telemetry-item">
-              <dt class="mono">TADBIR URUS</dt>
-              <dd>Audit IP &amp; Lesen MOSC</dd>
+              <dt class="mono" data-i18n="tel-4-k">TADBIR URUS</dt>
+              <dd data-i18n="tel-4-v">Audit IP &amp; Lesen MOSC</dd>
             </div>
           </dl>
         </div>
@@ -120,7 +122,7 @@
               <div class="hud-reticle hud-reticle-br" aria-hidden="true"></div>
 
               <div class="hud-floating-readout">
-                <span class="mono readout-label">FASA AKTIF</span>
+                <span class="mono readout-label" data-i18n="hud-active-label">FASA AKTIF</span>
                 <strong id="hero-phase-title">01 // Vibe Sprint (Minggu 1–4)</strong>
                 <p id="hero-phase-desc">Prototaip berfungsi (MVP v0.1) dengan boilerplate &amp; pelesenan MOSC.</p>
               </div>
@@ -130,7 +132,7 @@
               <button type="button" class="hud-step-btn is-active" data-phase="1">01. Sprint</button>
               <button type="button" class="hud-step-btn" data-phase="2">02. Hardening</button>
               <button type="button" class="hud-step-btn" data-phase="3">03. Matching</button>
-              <button type="button" class="hud-step-btn" data-phase="4">04. Komersial</button>
+              <button type="button" class="hud-step-btn" data-phase="4" data-i18n="hud-btn-4">04. Komersial</button>
             </div>
           </div>
         </div>
@@ -142,59 +144,59 @@
       <div class="container">
         <div class="section-header">
           <span class="section-kicker mono">01 // VIBE-TO-VALUE PIPELINE</span>
-          <h2>Rangka Kerja Pemerkasaan Produk 4 Fasa</h2>
-          <p>Setiap projek dibimbing secara sistematik daripada kod berbantukan AI kepada aset teknologi yang melepasi semakan teknikal, keselamatan, dan pemilikan IP.</p>
+          <h2 data-i18n="sec1-title">Rangka Kerja Pemerkasaan Produk 4 Fasa</h2>
+          <p data-i18n="sec1-desc">Setiap projek dibimbing secara sistematik daripada kod berbantukan AI kepada aset teknologi yang melepasi semakan teknikal, keselamatan, dan pemilikan IP.</p>
         </div>
 
         <div class="pipeline-grid" role="tablist" aria-label="Pilih Fasa Pipeline">
           <article class="phase-card is-active" role="tab" tabindex="0" aria-selected="true" data-phase-card="1">
             <div class="phase-top">
-              <span class="phase-num mono">FASA 01</span>
-              <span class="phase-time mono">Minggu 1–4</span>
+              <span class="phase-num mono" data-i18n="p1-num">FASA 01</span>
+              <span class="phase-time mono" data-i18n="p1-time">Minggu 1–4</span>
             </div>
-            <h3>Inkubasi &amp; Validasi Pantas</h3>
+            <h3 data-i18n="p1-title">Inkubasi &amp; Validasi Pantas</h3>
             <p class="phase-sub"><em>Vibe Sprint</em></p>
-            <p>Pembangunan pantas menggunakan AI (Cursor, Claude, Windsurf) dan integrasi IoT (ESP32, Raspberry Pi) bagi membuktikan kebolehgunaan sebenar.</p>
-            <div class="phase-deliverable">
+            <p data-i18n="p1-desc">Pembangunan pantas menggunakan AI (Cursor, Claude, Windsurf) dan integrasi IoT (ESP32, Raspberry Pi) bagi membuktikan kebolehgunaan sebenar.</p>
+            <div class="phase-deliverable" data-i18n-html="p1-deliv">
               <span class="mono">HASIL:</span> MVP v0.1 &amp; Repo GitHub Tersusun
             </div>
           </article>
 
           <article class="phase-card" role="tab" tabindex="0" aria-selected="false" data-phase-card="2">
             <div class="phase-top">
-              <span class="phase-num mono">FASA 02</span>
-              <span class="phase-time mono">Bulan 2</span>
+              <span class="phase-num mono" data-i18n="p2-num">FASA 02</span>
+              <span class="phase-time mono" data-i18n="p2-time">Bulan 2</span>
             </div>
-            <h3>Pematangan &amp; Penilaian Teknikal</h3>
+            <h3 data-i18n="p2-title">Pematangan &amp; Penilaian Teknikal</h3>
             <p class="phase-sub"><em>Tech Hardening</em></p>
-            <p>Audit keselamatan kod, pengoptimuman kos BOM perkakasan, UAT komuniti, dan <em>sandboxing</em> bersama panel teknikal MOSC &amp; mentor industri.</p>
-            <div class="phase-deliverable">
+            <p data-i18n-html="p2-desc">Audit keselamatan kod, pengoptimuman kos BOM perkakasan, UAT komuniti, dan <em>sandboxing</em> bersama panel teknikal MOSC &amp; mentor industri.</p>
+            <div class="phase-deliverable" data-i18n-html="p2-deliv">
               <span class="mono">HASIL:</span> MVP v1.0 Stabil, Dokumentasi &amp; Video Demo 3 Minit
             </div>
           </article>
 
           <article class="phase-card" role="tab" tabindex="0" aria-selected="false" data-phase-card="3">
             <div class="phase-top">
-              <span class="phase-num mono">FASA 03</span>
-              <span class="phase-time mono">Bulan 3</span>
+              <span class="phase-num mono" data-i18n="p3-num">FASA 03</span>
+              <span class="phase-time mono" data-i18n="p3-time">Bulan 3</span>
             </div>
-            <h3>Penjajaran Pasaran &amp; Pemadanan</h3>
+            <h3 data-i18n="p3-title">Penjajaran Pasaran &amp; Pemadanan</h3>
             <p class="phase-sub"><em>Ecosystem Matching</em></p>
-            <p>Projek yang lulus Fasa 2 disalurkan ke <strong>Trek A (Industri)</strong> untuk Demo Day Tertutup atau <strong>Trek B (R&amp;D)</strong> untuk pemadanan penyelidik.</p>
-            <div class="phase-deliverable">
+            <p data-i18n-html="p3-desc">Projek yang lulus Fasa 2 disalurkan ke <strong>Trek A (Industri)</strong> untuk Demo Day Tertutup atau <strong>Trek B (R&amp;D)</strong> untuk pemadanan penyelidik.</p>
+            <div class="phase-deliverable" data-i18n-html="p3-deliv">
               <span class="mono">HASIL:</span> Pemadanan CTO Industri atau PI Universiti
             </div>
           </article>
 
           <article class="phase-card" role="tab" tabindex="0" aria-selected="false" data-phase-card="4">
             <div class="phase-top">
-              <span class="phase-num mono">FASA 04</span>
-              <span class="phase-time mono">Bulan 4+</span>
+              <span class="phase-num mono" data-i18n="p4-num">FASA 04</span>
+              <span class="phase-time mono" data-i18n="p4-time">Bulan 4+</span>
             </div>
-            <h3>Realisasi &amp; Komersialisasi</h3>
+            <h3 data-i18n="p4-title">Realisasi &amp; Komersialisasi</h3>
             <p class="phase-sub"><em>Value Realization</em></p>
-            <p>Penukaran nilai projek kepada pengambilalihan IP, pelesenan <em>white-label</em>, <em>acqui-hire</em>, atau geran pra-pengkomersialan &amp; pensijilan makmal.</p>
-            <div class="phase-deliverable">
+            <p data-i18n-html="p4-desc">Penukaran nilai projek kepada pengambilalihan IP, pelesenan <em>white-label</em>, <em>acqui-hire</em>, atau geran pra-pengkomersialan &amp; pensijilan makmal.</p>
+            <div class="phase-deliverable" data-i18n-html="p4-deliv">
               <span class="mono">HASIL:</span> IP Buyout, Royalti, atau Geran TRL 6–7
             </div>
           </article>
@@ -211,15 +213,15 @@
           </div>
           <div class="inspector-body">
             <div class="inspector-col">
-              <h4 class="mono">AKTIVITI UTAMA</h4>
+              <h4 class="mono" data-i18n="ins-col-1">AKTIVITI UTAMA</h4>
               <p id="ins-activity">Build-a-thon hujung minggu, sesi code-along AI (Cursor, Claude, Windsurf, dsb.), dan bengkel integrasi perkakasan/IoT (ESP32, Raspberry Pi).</p>
             </div>
             <div class="inspector-col">
-              <h4 class="mono">PERANAN MOSC &amp; INDUSTRI</h4>
+              <h4 class="mono" data-i18n="ins-col-2">PERANAN MOSC &amp; INDUSTRI</h4>
               <p id="ins-mosc">Menyediakan repositori kod sumber terbuka (open-source boilerplate), garis panduan pelesenan perisian (MIT, Apache 2.0), dan semakan seni bina asas agar kod AI tidak rapuh.</p>
             </div>
             <div class="inspector-col">
-              <h4 class="mono">HASIL (DELIVERABLE)</h4>
+              <h4 class="mono" data-i18n="ins-col-3">HASIL (DELIVERABLE)</h4>
               <p id="ins-deliverable">Prototaip berfungsi (MVP v0.1) yang boleh didemonstrasikan secara langsung dan repositori GitHub yang tersusun.</p>
             </div>
           </div>
@@ -232,45 +234,45 @@
       <div class="container">
         <div class="section-header">
           <span class="section-kicker mono">02 // ECOSYSTEM MATCHING &amp; COMMERCIALIZATION</span>
-          <h2>Dua Trek Laluan Berimpak Tinggi</h2>
-          <p>Projek yang lulus saringan teknikal Fasa 2 disalurkan mengikut kesesuaian pasaran—sama ada terus ke perolehan industri atau pematangan R&amp;D berteraskan geran.</p>
+          <h2 data-i18n="sec2-title">Dua Trek Laluan Berimpak Tinggi</h2>
+          <p data-i18n="sec2-desc">Projek yang lulus saringan teknikal Fasa 2 disalurkan mengikut kesesuaian pasaran—sama ada terus ke perolehan industri atau pematangan R&amp;D berteraskan geran.</p>
         </div>
 
         <div class="track-switcher" role="group" aria-label="Penapis Paparan Trek">
-          <button type="button" class="track-btn is-active" data-track-filter="all">Bandingkan Kedua-dua Trek</button>
-          <button type="button" class="track-btn" data-track-filter="A">Fokus Trek A: Industri (M&amp;A)</button>
-          <button type="button" class="track-btn" data-track-filter="B">Fokus Trek B: R&amp;D &amp; Geran</button>
+          <button type="button" class="track-btn is-active" data-track-filter="all" data-i18n="trk-btn-all">Bandingkan Kedua-dua Trek</button>
+          <button type="button" class="track-btn" data-track-filter="A" data-i18n="trk-btn-a">Fokus Trek A: Industri (M&amp;A)</button>
+          <button type="button" class="track-btn" data-track-filter="B" data-i18n="trk-btn-b">Fokus Trek B: R&amp;D &amp; Geran</button>
         </div>
 
         <div class="tracks-grid" id="tracks-grid">
           <!-- Trek A -->
           <article class="track-card track-a" data-track="A">
             <div class="track-header">
-              <span class="track-tag mono">TREK A // LALUAN INDUSTRI</span>
-              <h3>M&amp;A, Perolehan &amp; Pelesenan</h3>
-              <p>Direka untuk CTO, syarikat korporat, PKS, dan <em>system integrators</em> yang mencari penyelesaian siap guna dengan pulangan ROI yang pantas.</p>
+              <span class="track-tag mono" data-i18n="ta-tag">TREK A // LALUAN INDUSTRI</span>
+              <h3 data-i18n="ta-title">M&amp;A, Perolehan &amp; Pelesenan</h3>
+              <p data-i18n-html="ta-desc">Direka untuk CTO, syarikat korporat, PKS, dan <em>system integrators</em> yang mencari penyelesaian siap guna dengan pulangan ROI yang pantas.</p>
             </div>
             <dl class="track-specs">
               <div>
-                <dt>Jenis Projek</dt>
-                <dd>Aplikasi SaaS, automasi perniagaan, sistem IoT sedia guna (<em>plug-and-play</em>).</dd>
+                <dt data-i18n="spec-type">Jenis Projek</dt>
+                <dd data-i18n-html="ta-type">Aplikasi SaaS, automasi perniagaan, sistem IoT sedia guna (<em>plug-and-play</em>).</dd>
               </div>
               <div>
-                <dt>Keperluan Utama</dt>
-                <dd>Model perniagaan jelas, penjimatan kos/masa yang boleh diukur oleh syarikat.</dd>
+                <dt data-i18n="spec-req">Keperluan Utama</dt>
+                <dd data-i18n="ta-req">Model perniagaan jelas, penjimatan kos/masa yang boleh diukur oleh syarikat.</dd>
               </div>
               <div>
-                <dt>Rakan Strategik</dt>
-                <dd>Syarikat korporat, PKS (<em>SME</em>), pembangun sistem (<em>system integrators</em>).</dd>
+                <dt data-i18n="spec-partner">Rakan Strategik</dt>
+                <dd data-i18n-html="ta-partner">Syarikat korporat, PKS (<em>SME</em>), pembangun sistem (<em>system integrators</em>).</dd>
               </div>
               <div>
-                <dt>Mekanisme</dt>
-                <dd><strong>Demo Day Tertutup</strong> bersama Ketua Pegawai Teknologi (CTO) dan pasukan perolehan industri.</dd>
+                <dt data-i18n="spec-mech">Mekanisme</dt>
+                <dd data-i18n-html="ta-mech"><strong>Demo Day Tertutup</strong> bersama Ketua Pegawai Teknologi (CTO) dan pasukan perolehan industri.</dd>
               </div>
             </dl>
             <div class="track-outcomes">
-              <h4 class="mono">HASIL REALISASI (FASA 4)</h4>
-              <ul>
+              <h4 class="mono" data-i18n="outcomes-title">HASIL REALISASI (FASA 4)</h4>
+              <ul data-i18n-html="ta-outcomes">
                 <li><strong>Pengambilalihan IP (<em>IP Buyout</em>):</strong> Pembelian hak milik penuh kod atau reka bentuk <em>hardware</em> secara <em>lump sum</em>.</li>
                 <li><strong>Pelesenan &amp; Royalti:</strong> Penggunaan sistem secara <em>white-label</em> dengan bayaran yuran pelesenan.</li>
                 <li><strong>Pengambilan Bakat (<em>Acqui-hire</em>):</strong> Pembangun diserap masuk menerajui unit inovasi produk syarikat.</li>
@@ -281,31 +283,31 @@
           <!-- Trek B -->
           <article class="track-card track-b" data-track="B">
             <div class="track-header">
-              <span class="track-tag mono">TREK B // LALUAN R&amp;D</span>
-              <h3>Universiti, Agensi Geran &amp; Deep Tech</h3>
-              <p>Direka untuk inovasi teknologi mendalam yang memerlukan pengesahan saintifik, fasiliti makmal, pensijilan, dan geran pra-pengkomersialan.</p>
+              <span class="track-tag mono" data-i18n="tb-tag">TREK B // LALUAN R&amp;D</span>
+              <h3 data-i18n="tb-title">Universiti, Agensi Geran &amp; Deep Tech</h3>
+              <p data-i18n="tb-desc">Direka untuk inovasi teknologi mendalam yang memerlukan pengesahan saintifik, fasiliti makmal, pensijilan, dan geran pra-pengkomersialan.</p>
             </div>
             <dl class="track-specs">
               <div>
-                <dt>Jenis Projek</dt>
-                <dd>Teknologi mendalam (<em>deep tech</em>), peranti perubatan/pertanian pintar, inovasi perkakasan baharu.</dd>
+                <dt data-i18n="spec-type">Jenis Projek</dt>
+                <dd data-i18n-html="tb-type">Teknologi mendalam (<em>deep tech</em>), peranti perubatan/pertanian pintar, inovasi perkakasan baharu.</dd>
               </div>
               <div>
-                <dt>Keperluan Utama</dt>
-                <dd>Kertas konsep saintifik, pernyataan masalah nasional, potensi paten/IP.</dd>
+                <dt data-i18n="spec-req">Keperluan Utama</dt>
+                <dd data-i18n="tb-req">Kertas konsep saintifik, pernyataan masalah nasional, potensi paten/IP.</dd>
               </div>
               <div>
-                <dt>Rakan Strategik</dt>
-                <dd>Fakulti kejuruteraan/komputer universiti tempatan, agensi geran (cth: CRADLE, MDEC, MOSTI).</dd>
+                <dt data-i18n="spec-partner">Rakan Strategik</dt>
+                <dd data-i18n="tb-partner">Fakulti kejuruteraan/komputer universiti tempatan, agensi geran (cth: CRADLE, MDEC, MOSTI).</dd>
               </div>
               <div>
-                <dt>Mekanisme</dt>
-                <dd><strong>Sesi Pemadanan Penyelidik</strong> untuk melantik pensyarah sebagai <em>Principal Investigator</em> (PI) bersama.</dd>
+                <dt data-i18n="spec-mech">Mekanisme</dt>
+                <dd data-i18n-html="tb-mech"><strong>Sesi Pemadanan Penyelidik</strong> untuk melantik pensyarah sebagai <em>Principal Investigator</em> (PI) bersama.</dd>
               </div>
             </dl>
             <div class="track-outcomes">
-              <h4 class="mono">HASIL REALISASI (FASA 4)</h4>
-              <ul>
+              <h4 class="mono" data-i18n="outcomes-title">HASIL REALISASI (FASA 4)</h4>
+              <ul data-i18n-html="tb-outcomes">
                 <li><strong>Geran Pra-Pengkomersialan:</strong> Permohonan dana seperti CIP Spark/Sprint (Cradle) atau geran padanan industri-universiti.</li>
                 <li><strong>Akses Makmal &amp; Pensijilan:</strong> Fasiliti universiti (ujian SIRIM, fabrikasi PCB, ladang ujian) untuk menaik taraf <strong>TRL 3–4 ke TRL 6–7</strong>.</li>
               </ul>
@@ -320,27 +322,27 @@
       <div class="container">
         <div class="section-header">
           <span class="section-kicker mono">03 // PROJECT GATEKEEPING</span>
-          <h2>3 Syarat Minimum Saringan Kualiti</h2>
-          <p>Untuk melindungi keyakinan pelabur industri dan institusi penyelidikan, setiap projek wajib melepasi tiga kriteria teras sebelum layak ke Fasa 3.</p>
+          <h2 data-i18n="sec3-title">3 Syarat Minimum Saringan Kualiti</h2>
+          <p data-i18n="sec3-desc">Untuk melindungi keyakinan pelabur industri dan institusi penyelidikan, setiap projek wajib melepasi tiga kriteria teras sebelum layak ke Fasa 3.</p>
         </div>
 
         <div class="gate-grid">
           <article class="gate-card">
-            <div class="gate-badge mono">KRITERIA 01</div>
-            <h3>Penyelesaian Masalah Sebenar</h3>
-            <p>Bukan sekadar pembungkus API (<em>API wrapper</em>) biasa, tetapi menyelesaikan masalah operasi, produktiviti, atau kos yang ketara dalam industri.</p>
+            <div class="gate-badge mono" data-i18n="g1-badge">KRITERIA 01</div>
+            <h3 data-i18n="g1-title">Penyelesaian Masalah Sebenar</h3>
+            <p data-i18n-html="g1-desc">Bukan sekadar pembungkus API (<em>API wrapper</em>) biasa, tetapi menyelesaikan masalah operasi, produktiviti, atau kos yang ketara dalam industri.</p>
           </article>
 
           <article class="gate-card">
-            <div class="gate-badge mono">KRITERIA 02</div>
-            <h3>Kejelasan Hak Milik (IP &amp; Lesen)</h3>
-            <p>Kod yang dijana AI telah disemak dan mematuhi lesen sumber terbuka yang ditetapkan oleh <strong>MOSC</strong> (MIT / Apache 2.0) tanpa melanggar hak cipta pihak ketiga.</p>
+            <div class="gate-badge mono" data-i18n="g2-badge">KRITERIA 02</div>
+            <h3 data-i18n="g2-title">Kejelasan Hak Milik (IP &amp; Lesen)</h3>
+            <p data-i18n-html="g2-desc">Kod yang dijana AI telah disemak dan mematuhi lesen sumber terbuka yang ditetapkan oleh <strong>MOSC</strong> (MIT / Apache 2.0) tanpa melanggar hak cipta pihak ketiga.</p>
           </article>
 
           <article class="gate-card">
-            <div class="gate-badge mono">KRITERIA 03</div>
-            <h3>Bukti Konsep Fizikal / Digital</h3>
-            <p>Berfungsi secara <em>end-to-end</em> semasa sesi demo langsung (<em>live demo</em>), bukan sekadar slaid pembentangan atau reka bentuk UI (<em>mockup</em>).</p>
+            <div class="gate-badge mono" data-i18n="g3-badge">KRITERIA 03</div>
+            <h3 data-i18n="g3-title">Bukti Konsep Fizikal / Digital</h3>
+            <p data-i18n-html="g3-desc">Berfungsi secara <em>end-to-end</em> semasa sesi demo langsung (<em>live demo</em>), bukan sekadar slaid pembentangan atau reka bentuk UI (<em>mockup</em>).</p>
           </article>
         </div>
       </div>
@@ -351,8 +353,8 @@
       <div class="container">
         <div class="section-header">
           <span class="section-kicker mono">04 // BRAND IDENTITY &amp; ASSETS</span>
-          <h2>Identiti Rasmi KaryaTech Community</h2>
-          <p>Direka berteraskan motif <em>Wau Bulan Tech</em> dengan palet warna rasmi yang mencerminkan ketepatan kejuruteraan, keberanian inovasi, dan kejelasan korporat.</p>
+          <h2 data-i18n="sec4-title">Identiti Rasmi KaryaTech Community</h2>
+          <p data-i18n-html="sec4-desc">Direka berteraskan motif <em>Wau Bulan Tech</em> dengan palet warna rasmi yang mencerminkan ketepatan kejuruteraan, keberanian inovasi, dan kejelasan korporat.</p>
         </div>
 
         <div class="brand-showcase">
@@ -406,32 +408,37 @@
         <div class="cta-banner">
           <div class="cta-copy">
             <span class="mono cta-kicker">INDUSTRY &amp; R&amp;D PARTNERSHIP</span>
-            <h2>Berminat Menyertai Demo Day Tertutup atau Pemadanan R&amp;D?</h2>
-            <p>Kami mengalu-alukan CTO, pasukan perolehan korporat, agensi geran, dan penyelidik universiti untuk meninjau kohort projek KaryaTech yang telah disaring oleh MOSC.</p>
+            <h2 data-i18n="cta-title">Berminat Menyertai Demo Day Tertutup atau Pemadanan R&amp;D?</h2>
+            <p data-i18n="cta-desc">Kami mengalu-alukan CTO, pasukan perolehan korporat, agensi geran, dan penyelidik universiti untuk meninjau kohort projek KaryaTech yang telah disaring oleh MOSC.</p>
           </div>
           <div class="cta-actions">
-            <a href="mailto:karyatech.my@gmail.com?subject=KaryaTech%20Partnership%20%2F%20Demo%20Day%20Inquiry" class="btn btn-primary btn-lg">Hubungi Melalui E-mel</a>
-            <a href="https://github.com/karyatechmy" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">Repositori GitHub</a>
+            <a href="mailto:karyatech.my@gmail.com?subject=KaryaTech%20Partnership%20%2F%20Demo%20Day%20Inquiry" class="btn btn-primary btn-lg" data-i18n="cta-btn-1">Hubungi Melalui E-mel</a>
+            <a href="https://github.com/karyatechmy" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg" data-i18n="cta-btn-2">Repositori GitHub</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer site-footer-fixed">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/img/logo.png" alt="KaryaTech Icon" width="28" height="28" loading="lazy" />
-        <span><strong>KaryaTech Community</strong> — Vibe-to-Value Pipeline</span>
+        <img src="assets/img/logo.png" alt="KaryaTech Icon" width="24" height="24" loading="lazy" />
+        <span><strong>KaryaTech</strong> <span class="footer-tagline">— Vibe-to-Value Pipeline</span></span>
       </div>
       <div class="footer-links mono">
-        <a href="https://github.com/karyatechmy" target="_blank" rel="noopener noreferrer">github.com/karyatechmy</a>
+        <a href="events.html" data-shared-i18n="nav-events">Events</a>
         <span>•</span>
-        <a href="mailto:karyatech.my@gmail.com">karyatech.my@gmail.com</a>
+        <a href="stories.html" data-shared-i18n="nav-stories">Stories</a>
+        <span>•</span>
+        <a href="https://github.com/karyatechmy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="hide-xs">•</span>
+        <a class="hide-xs" href="mailto:karyatech.my@gmail.com">karyatech.my@gmail.com</a>
       </div>
     </div>
   </footer>
 
+  <script src="assets/js/site-common.js" defer></script>
   <script src="assets/js/jarvis-hud.js" defer></script>
 </body>
 </html>

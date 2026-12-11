@@ -1,0 +1,428 @@
+/**
+ * KaryaTech Community — Events Directory (JSON-driven, Search, 5/page Pagination, YouTube/Image & 5-Slide Carousel)
+ */
+(function () {
+  "use strict";
+
+  const PAGE_SIZE = 5;
+  let allEvents = [];
+  let filteredEvents = [];
+  let currentPage = 1;
+  let slideTimer = null;
+
+  const UI_TEXT = {
+    my: {
+      kicker: "02 // KALENDAR & DEMO DAY",
+      heading: "Senarai Acara KaryaTech",
+      subtitle: "Terokai sesi Vibe Sprint, Tech Hardening, Demo Day Tertutup, dan pemadanan penyelidik industri-universiti.",
+      searchPlaceholder: "Cari nama acara, lokasi, atau speaker / industri...",
+      count: (shown, total) => `Menunjukkan ${shown} daripada ${total} acara`,
+      empty: "Tiada acara ditemui untuk carian ini.",
+      loadError: "Gagal memuatkan data acara. Pastikan laman dibuka melalui pelayan web (HTTP/GitHub Pages).",
+      lblLocation: "Lokasi",
+      lblDate: "Tarikh",
+      lblTime: "Masa",
+      lblAttendance: "Kehadiran / Speaker",
+      mapLink: "Pin Lokasi (Google Maps) ↗",
+      btnDetail: "Butiran Penuh & Galeri",
+      slidesTitle: "Galeri Acara",
+      slidesPending: "Akan Datang Selepas Selesai",
+      prev: "Sebelum",
+      next: "Seterusnya",
+      videoBadge: "VIDEO YOUTUBE",
+      photoBadge: "GALERI FOTO",
+    },
+    en: {
+      kicker: "02 // CALENDAR & DEMO DAY",
+      heading: "KaryaTech Events Directory",
+      subtitle: "Explore Vibe Sprints, Tech Hardening workshops, Closed Demo Days, and industry-university matching sessions.",
+      searchPlaceholder: "Search event name, location, or speaker / industry...",
+      count: (shown, total) => `Showing ${shown} of ${total} events`,
+      empty: "No events matched your search.",
+      loadError: "Unable to load events JSON. Please serve the site over HTTP or GitHub Pages.",
+      lblLocation: "Location",
+      lblDate: "Date",
+      lblTime: "Time",
+      lblAttendance: "Speakers / Industry",
+      mapLink: "Map Pin (Google Maps) ↗",
+      btnDetail: "Full Details & Gallery",
+      slidesTitle: "Event Gallery",
+      slidesPending: "Coming Soon After Event Completion",
+      prev: "Prev",
+      next: "Next",
+      videoBadge: "YOUTUBE VIDEO",
+      photoBadge: "PHOTO GALLERY",
+    },
+  };
+
+  function t() {
+    const lang = window.KaryaTech ? window.KaryaTech.getLang() : "my";
+    return UI_TEXT[lang] || UI_TEXT.my;
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function extractYouTubeId(url) {
+    if (!url) return null;
+    try {
+      const u = new URL(url);
+      if (u.hostname.includes("youtu.be")) {
+        return u.pathname.replace("/", "").split("/")[0] || null;
+      }
+      if (u.searchParams.get("v")) {
+        return u.searchParams.get("v");
+      }
+      const parts = u.pathname.split("/").filter(Boolean);
+      const embedIdx = parts.indexOf("embed");
+      if (embedIdx !== -1 && parts[embedIdx + 1]) {
+        return parts[embedIdx + 1];
+      }
+    } catch (_) {
+      return null;
+    }
+    return null;
+  }
+
+  function applyStaticLabels() {
+    const labels = t();
+    const kicker = document.getElementById("evt-kicker");
+    const heading = document.getElementById("evt-heading");
+    const subtitle = document.getElementById("evt-subtitle");
+    const searchInput = document.getElementById("event-search");
+    if (kicker) kicker.textContent = labels.kicker;
+    if (heading) heading.textContent = labels.heading;
+    if (subtitle) subtitle.textContent = labels.subtitle;
+    if (searchInput) searchInput.placeholder = labels.searchPlaceholder;
+  }
+
+  function filterEvents(query) {
+    const q = (query || "").trim().toLowerCase();
+    if (!q) {
+      filteredEvents = allEvents.slice();
+    } else {
+      filteredEvents = allEvents.filter((item) => {
+        const hay = [
+          item.nama_event,
+          item.nama_lokasi,
+          item.kehadiran,
+          item.tarikh,
+        ]
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      });
+    }
+    currentPage = 1;
+    renderList();
+  }
+
+  function renderList() {
+    const labels = t();
+    const listEl = document.getElementById("events-list");
+    const countEl = document.getElementById("event-count");
+    const pagEl = document.getElementById("events-pagination");
+    if (!listEl || !countEl || !pagEl) return;
+
+    listEl.innerHTML = "";
+    pagEl.innerHTML = "";
+
+    const total = filteredEvents.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const pageItems = filteredEvents.slice(start, start + PAGE_SIZE);
+
+    countEl.textContent = labels.count(pageItems.length, total);
+
+    if (pageItems.length === 0) {
+      listEl.appendChild(el("div", "empty-state", labels.empty));
+      return;
+    }
+
+    pageItems.forEach((evt) => {
+      const card = el("article", "event-card");
+
+      // Banner
+      const bannerWrap = el("div", "event-banner");
+      const img = document.createElement("img");
+      img.src = evt.banner || "assets/img/logo-with-text.jpg";
+      img.alt = evt.nama_event || "Banner Acara";
+      img.loading = "lazy";
+      bannerWrap.appendChild(img);
+
+      const hasYouTube = evt.media && evt.media.type === "youtube" && extractYouTubeId(evt.media.url);
+      bannerWrap.appendChild(
+        el("span", "event-media-badge mono", hasYouTube ? labels.videoBadge : labels.photoBadge)
+      );
+
+      // Body
+      const body = el("div", "event-body");
+      body.appendChild(el("h2", "", evt.nama_event));
+
+      const meta = el("dl", "event-meta-grid");
+
+      const locDiv = el("div");
+      locDiv.appendChild(el("dt", "", labels.lblLocation));
+      const locDd = el("dd");
+      locDd.appendChild(document.createTextNode(evt.nama_lokasi || "-"));
+      if (evt.pin_lokasi) {
+        locDd.appendChild(document.createElement("br"));
+        const pin = el("a", "map-pin-link", labels.mapLink);
+        pin.href = evt.pin_lokasi;
+        pin.target = "_blank";
+        pin.rel = "noopener noreferrer";
+        locDd.appendChild(pin);
+      }
+      locDiv.appendChild(locDd);
+      meta.appendChild(locDiv);
+
+      const dateDiv = el("div");
+      dateDiv.appendChild(el("dt", "", labels.lblDate));
+      dateDiv.appendChild(el("dd", "", evt.tarikh || "-"));
+      meta.appendChild(dateDiv);
+
+      const timeDiv = el("div");
+      timeDiv.appendChild(el("dt", "", labels.lblTime));
+      timeDiv.appendChild(el("dd", "", evt.masa || "-"));
+      meta.appendChild(timeDiv);
+
+      const attDiv = el("div");
+      attDiv.appendChild(el("dt", "", labels.lblAttendance));
+      attDiv.appendChild(el("dd", "", evt.kehadiran || "-"));
+      meta.appendChild(attDiv);
+
+      body.appendChild(meta);
+
+      const actions = el("div", "event-actions");
+      const detailBtn = el("button", "btn btn-primary btn-sm", labels.btnDetail);
+      detailBtn.type = "button";
+      detailBtn.addEventListener("click", () => openModal(evt));
+      actions.appendChild(detailBtn);
+      body.appendChild(actions);
+
+      card.appendChild(bannerWrap);
+      card.appendChild(body);
+      listEl.appendChild(card);
+    });
+
+    // Pagination controls
+    if (totalPages > 1) {
+      const prevBtn = el("button", "page-btn", labels.prev);
+      prevBtn.type = "button";
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.addEventListener("click", () => {
+        currentPage -= 1;
+        renderList();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      pagEl.appendChild(prevBtn);
+
+      for (let p = 1; p <= totalPages; p++) {
+        const pBtn = el("button", p === currentPage ? "page-btn is-active" : "page-btn", String(p));
+        pBtn.type = "button";
+        pBtn.addEventListener("click", () => {
+          currentPage = p;
+          renderList();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        pagEl.appendChild(pBtn);
+      }
+
+      const nextBtn = el("button", "page-btn", labels.next);
+      nextBtn.type = "button";
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.addEventListener("click", () => {
+        currentPage += 1;
+        renderList();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      pagEl.appendChild(nextBtn);
+    }
+  }
+
+  function openModal(evt) {
+    const labels = t();
+    const modal = document.getElementById("event-modal");
+    const titleEl = document.getElementById("modal-title");
+    const bodyEl = document.getElementById("modal-body");
+    if (!modal || !titleEl || !bodyEl) return;
+
+    stopCarouselTimer();
+    titleEl.textContent = evt.nama_event || "Detail Acara";
+    bodyEl.innerHTML = "";
+
+    // 1. Main Media: Compatible with YouTube Video OR Image
+    const ytId = evt.media && evt.media.type === "youtube" ? extractYouTubeId(evt.media.url) : null;
+    if (ytId) {
+      const ytWrap = el("div", "youtube-embed");
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube.com/embed/${ytId}`;
+      iframe.title = evt.nama_event || "YouTube Video";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      ytWrap.appendChild(iframe);
+      bodyEl.appendChild(ytWrap);
+    } else {
+      const mainImg = el("img", "modal-main-img");
+      mainImg.src = (evt.media && evt.media.url) || evt.banner || "assets/img/logo-with-text.jpg";
+      mainImg.alt = evt.nama_event || "Gambar Utama Acara";
+      bodyEl.appendChild(mainImg);
+    }
+
+    // 2. Event Info Summary
+    if (evt.ringkasan) {
+      bodyEl.appendChild(el("p", "", evt.ringkasan));
+    }
+
+    const meta = el("dl", "event-meta-grid");
+    const rows = [
+      [labels.lblLocation, evt.nama_lokasi],
+      [labels.lblDate, evt.tarikh],
+      [labels.lblTime, evt.masa],
+      [labels.lblAttendance, evt.kehadiran],
+    ];
+    rows.forEach(([k, v]) => {
+      const d = el("div");
+      d.appendChild(el("dt", "", k));
+      const dd = el("dd", "", v || "-");
+      if (k === labels.lblLocation && evt.pin_lokasi) {
+        dd.appendChild(document.createElement("br"));
+        const pin = el("a", "map-pin-link", labels.mapLink);
+        pin.href = evt.pin_lokasi;
+        pin.target = "_blank";
+        pin.rel = "noopener noreferrer";
+        dd.appendChild(pin);
+      }
+      d.appendChild(dd);
+      meta.appendChild(d);
+    });
+    bodyEl.appendChild(meta);
+
+    // 3. 5-Image Moving Carousel (or "Akan Datang Selepas Selesai" if no slides yet)
+    const slides = Array.isArray(evt.slides) ? evt.slides.filter(Boolean).slice(0, 5) : [];
+    bodyEl.appendChild(el("h3", "mono", labels.slidesTitle));
+
+    if (slides.length === 0) {
+      bodyEl.appendChild(el("div", "empty-state", labels.slidesPending));
+    } else {
+      const carousel = el("div", "carousel");
+      const track = el("div", "carousel-track");
+      const dotsWrap = el("div", "carousel-dots");
+      let slideIdx = 0;
+
+      slides.forEach((src, i) => {
+        const slide = el("div", "carousel-slide");
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `${evt.nama_event} - Slide ${i + 1}`;
+        img.loading = "lazy";
+        slide.appendChild(img);
+        track.appendChild(slide);
+
+        const dot = el("button", i === 0 ? "carousel-dot is-active" : "carousel-dot");
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Slide ${i + 1}`);
+        dot.addEventListener("click", () => goToSlide(i));
+        dotsWrap.appendChild(dot);
+      });
+
+      function goToSlide(next) {
+        slideIdx = (next + slides.length) % slides.length;
+        track.style.transform = `translateX(-${slideIdx * 100}%)`;
+        dotsWrap.querySelectorAll(".carousel-dot").forEach((d, idx) => {
+          d.classList.toggle("is-active", idx === slideIdx);
+        });
+      }
+
+      const prevSlideBtn = el("button", "carousel-btn prev", "‹");
+      prevSlideBtn.type = "button";
+      prevSlideBtn.setAttribute("aria-label", labels.prev);
+      prevSlideBtn.addEventListener("click", () => goToSlide(slideIdx - 1));
+
+      const nextSlideBtn = el("button", "carousel-btn next", "›");
+      nextSlideBtn.type = "button";
+      nextSlideBtn.setAttribute("aria-label", labels.next);
+      nextSlideBtn.addEventListener("click", () => goToSlide(slideIdx + 1));
+
+      carousel.appendChild(track);
+      if (slides.length > 1) {
+        carousel.appendChild(prevSlideBtn);
+        carousel.appendChild(nextSlideBtn);
+        carousel.appendChild(dotsWrap);
+        slideTimer = setInterval(() => goToSlide(slideIdx + 1), 3500);
+        carousel.addEventListener("mouseenter", stopCarouselTimer);
+        carousel.addEventListener("mouseleave", () => {
+          stopCarouselTimer();
+          slideTimer = setInterval(() => goToSlide(slideIdx + 1), 3500);
+        });
+      }
+
+      bodyEl.appendChild(carousel);
+    }
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function stopCarouselTimer() {
+    if (slideTimer) {
+      clearInterval(slideTimer);
+      slideTimer = null;
+    }
+  }
+
+  function closeModal() {
+    const modal = document.getElementById("event-modal");
+    const bodyEl = document.getElementById("modal-body");
+    stopCarouselTimer();
+    if (bodyEl) bodyEl.innerHTML = "";
+    if (modal) modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  async function loadEvents() {
+    applyStaticLabels();
+    const lang = window.KaryaTech ? window.KaryaTech.getLang() : "my";
+    const url = `data/events-${lang}.json`;
+    const listEl = document.getElementById("events-list");
+    const countEl = document.getElementById("event-count");
+
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      allEvents = await res.json();
+      const searchVal = document.getElementById("event-search")?.value || "";
+      filterEvents(searchVal);
+    } catch (_) {
+      if (listEl) listEl.innerHTML = "";
+      if (listEl) listEl.appendChild(el("div", "empty-state", t().loadError));
+      if (countEl) countEl.textContent = "0";
+    }
+  }
+
+  // Bind events
+  const searchInput = document.getElementById("event-search");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => filterEvents(e.target.value));
+  }
+
+  const closeBtn = document.getElementById("modal-close");
+  const modalBackdrop = document.getElementById("event-modal");
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+
+  window.addEventListener("kt:langchange", loadEvents);
+  loadEvents();
+})();

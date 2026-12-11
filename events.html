@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events — KaryaTech Community</title>
+  <meta name="description" content="Senarai acara, build-a-thon, bengkel tech hardening, dan Demo Day KaryaTech Community." />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="KaryaTech Community Utama">
+        <img src="assets/img/logo.png" alt="Logo Ikon KaryaTech" class="brand-icon" width="40" height="40" />
+        <div class="brand-text">
+          <span class="brand-name">KARYA TECH</span>
+          <span class="brand-sub">COMMUNITY // VIBE-TO-VALUE</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi Utama">
+        <a href="index.html#pipeline" data-shared-i18n="nav-pipeline">Pipeline 4 Fasa</a>
+        <a href="index.html#tracks" data-shared-i18n="nav-tracks">Trek Industri &amp; R&amp;D</a>
+        <a href="events.html" class="is-current" aria-current="page" data-shared-i18n="nav-events">Events</a>
+        <a href="stories.html" data-shared-i18n="nav-stories">Stories</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="hud-status-pill" aria-label="Status Sistem">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="mono">SYS: READY</span>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Pilihan Bahasa">
+          <button type="button" class="lang-btn is-active" data-lang="my">BM</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu navigasi">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" id="mobile-menu" aria-label="Navigasi Mudah Alih" hidden>
+      <a href="index.html#pipeline" data-shared-i18n="nav-pipeline">Pipeline 4 Fasa</a>
+      <a href="index.html#tracks" data-shared-i18n="nav-tracks">Trek Industri &amp; R&amp;D</a>
+      <a href="events.html" class="is-current" aria-current="page" data-shared-i18n="nav-events">Events</a>
+      <a href="stories.html" data-shared-i18n="nav-stories">Stories</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="subpage-hero">
+      <div class="container">
+        <span class="section-kicker mono" id="evt-kicker">02 // KALENDAR &amp; DEMO DAY</span>
+        <h1 id="evt-heading">Senarai Acara KaryaTech</h1>
+        <p id="evt-subtitle">Terokai sesi Vibe Sprint, Tech Hardening, Demo Day Tertutup, dan pemadanan penyelidik industri-universiti.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="search-box">
+            <label for="event-search" class="skip-link">Cari acara</label>
+            <input type="search" id="event-search" placeholder="Cari nama acara, lokasi, atau speaker / industri..." autocomplete="off" />
+          </div>
+          <div class="result-count mono" id="event-count">Memuatkan acara...</div>
+        </div>
+
+        <div class="events-list" id="events-list" aria-live="polite"></div>
+        <nav class="pagination" id="events-pagination" aria-label="Halaman Acara"></nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- Event Full Detail Modal -->
+  <div class="modal-backdrop" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title">Butiran Acara</h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Tutup">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer site-footer-fixed">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/logo.png" alt="KaryaTech Icon" width="24" height="24" loading="lazy" />
+        <span><strong>KaryaTech</strong> <span class="footer-tagline">— Vibe-to-Value Pipeline</span></span>
+      </div>
+      <div class="footer-links mono">
+        <a href="index.html" data-shared-i18n="footer-home">Utama</a>
+        <span>•</span>
+        <a href="stories.html" data-shared-i18n="nav-stories">Stories</a>
+        <span>•</span>
+        <a href="https://github.com/karyatechmy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="hide-xs">•</span>
+        <a class="hide-xs" href="mailto:karyatech.my@gmail.com">karyatech.my@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site-common.js" defer></script>
+  <script src="assets/js/events.js" defer></script>
+</body>
+</html>

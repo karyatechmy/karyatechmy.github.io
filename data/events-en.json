@@ -1,0 +1,34 @@
+[
+  {
+    "id": "evt-01",
+    "nama_event": "Workshop: KaryaTech with Yayasan Peniaga",
+    "nama_lokasi": "Kompleks Yayasan Pahang, Kuantan, Pahang",
+    "pin_lokasi": "https://maps.google.com/?q=Kompleks+Yayasan+Pahang,Kuantan,Pahang",
+    "tarikh": "21 December 2026",
+    "masa": "10:00 AM - 03:00 PM",
+    "kehadiran": "MOSC Representative (Maui), Yayasan Pahang & Business Owners",
+    "banner": "assets/img/events/s-21-12-2026.jpg",
+    "media": {
+      "type": "image",
+      "url": "assets/img/events/b-21-12-2026.jpg"
+    },
+    "slides": [],
+    "ringkasan": "Hands-on KaryaTech workshop with Yayasan Pahang and business owners exploring digital solutions, AI automation, and impactful product development."
+  },
+  {
+    "id": "evt-02",
+    "nama_event": "Meetup: Meet & Greet 1st KaryaTech",
+    "nama_lokasi": "Command Ground, 1 Powerhouse, Bandar Utama",
+    "pin_lokasi": "https://maps.google.com/?q=1+Powerhouse,Bandar+Utama,Petaling+Jaya",
+    "tarikh": "22 December 2026",
+    "masa": "11:00 AM - 02:00 PM",
+    "kehadiran": "MOSC Representative (LinuxMalaysia), Pak Engku, Ubuntu Representative (Ejat) & Industry",
+    "banner": "assets/img/events/s-22-12-2026.jpg",
+    "media": {
+      "type": "image",
+      "url": "assets/img/events/b-22-12-2026.jpg"
+    },
+    "slides": [],
+    "ringkasan": "The first official KaryaTech community meetup with MOSC, open-source community leaders, and industry partners to align on the Vibe-to-Value Pipeline."
+  }
+]
