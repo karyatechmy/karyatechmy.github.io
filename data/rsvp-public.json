@@ -1,12 +1,628 @@
 {
-  "ok": true,
-  "updated_at": null,
-  "summary": {
-    "total": 0,
-    "confirmed": 0,
-    "maybe": 0,
-    "not_going": 0
-  },
-  "events": [],
-  "attendees": []
+    "ok": true,
+    "updated_at": "2026-12-17T13:01:02.623Z",
+    "summary": {
+        "total": 60,
+        "confirmed": 46,
+        "maybe": 11,
+        "not_going": 3
+    },
+    "rate_limit": {
+        "limit_per_day": 24,
+        "min_interval_seconds": 3600,
+        "remaining_today": 19,
+        "next_allowed_at": "2026-12-17T14:01:02.623Z"
+    },
+    "events": [
+        {
+            "id": "karyatech-workshop-yayasan-pahang",
+            "status": "active",
+            "nama_event": "Workshop: KaryaTech With Yayasan Pahang",
+            "nama_lokasi": "Kompleks Yayasan Pahang, Kuantan",
+            "pin_lokasi": "https://maps.google.com/?q=Kompleks+Yayasan+Pahang,Kuantan,Pahang",
+            "tarikh": "2026-12-21",
+            "masa": "10:00 - 15:00",
+            "kehadiran": "9 Hadir",
+            "ringkasan": "Bengkel praktikal KaryaTech bersama Yayasan Pahang dan komuniti peniaga bagi meneroka penyelesaian digital, automasi AI, dan pembangunan produk berimpak.",
+            "banner": "https://karyatechmy.github.io/assets/img/events/b-21-12-2026.jpg",
+            "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/karyatech-workshop-yayasan-pahang",
+            "speakers": [
+                {
+                    "speaker_id": "maui-sabily-3ec136",
+                    "name": "Maui Sabily",
+                    "title": "MOSC",
+                    "bio": "Wakil Open Source",
+                    "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwOLewRtNxhlN2-BgnpT9lmT07EmIpAB0mTcmKwoejqQ&s=10",
+                    "speaker_type": "SPEAKER",
+                    "presentation_title": "Panel",
+                    "presentation_description": "",
+                    "presentation_slide_url": "",
+                    "presentation_video_url": "",
+                    "poster_url": ""
+                },
+                {
+                    "speaker_id": "engku-helmy-63cb75",
+                    "name": "Engku Helmy",
+                    "title": "Host",
+                    "bio": "Rebuilding the boring expertise with artificial intelligence",
+                    "image_url": "https://imgstore.org/a/6pb0nduekj9f",
+                    "speaker_type": "SPEAKER",
+                    "presentation_title": "Panel",
+                    "presentation_description": "",
+                    "presentation_slide_url": "",
+                    "presentation_video_url": "",
+                    "poster_url": ""
+                }
+            ]
+        },
+        {
+            "id": "meetup-meet-grill-1st",
+            "status": "active",
+            "nama_event": "KaryaTech Meetup: Meet & Grill  Vibe Coder",
+            "nama_lokasi": "Comman Ground, 1PowerHouse",
+            "pin_lokasi": "https://maps.google.com/?q=1+Powerhouse,Bandar+Utama,Petaling+Jaya",
+            "tarikh": "2026-12-22",
+            "masa": "11:00 - 16:15",
+            "kehadiran": "37 Hadir / 50 maks",
+            "ringkasan": "Sesi perjumpaan rasmi pertama komuniti KaryaTech bersama wakil MOSC, komuniti sumber terbuka, dan rakan industri untuk membincangkan hala tuju Vibe-to-Value Pipeline.",
+            "banner": "https://karyatechmy.github.io/assets/img/events/b-22-12-2026.jpg",
+            "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/meetup-meet-grill-1st",
+            "speakers": [
+                {
+                    "speaker_id": "linux-malaysia-be5232",
+                    "name": "Linux Malaysia",
+                    "title": "MOSC",
+                    "bio": "Penghulu Open Source Malaysia",
+                    "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdRyJImiw2Q0K3b0Y9O0Hd-tMbk5U7zWRTEronFE8dzA&s=10",
+                    "speaker_type": "SPEAKER",
+                    "presentation_title": "Panel",
+                    "presentation_description": "",
+                    "presentation_slide_url": "",
+                    "presentation_video_url": "",
+                    "poster_url": ""
+                },
+                {
+                    "speaker_id": "curry-khoo-4546eb",
+                    "name": "Curry Khoo",
+                    "title": "Panel",
+                    "bio": "Tech Rebel | AI addict | semi walkin-wiki for Malaysia tech scene with noo-BS.",
+                    "image_url": "https://imgstore.org/a/6pb0il7blgak",
+                    "speaker_type": "SPEAKER",
+                    "presentation_title": "Panel",
+                    "presentation_description": "",
+                    "presentation_slide_url": "",
+                    "presentation_video_url": "",
+                    "poster_url": ""
+                },
+                {
+                    "speaker_id": "lilyana-latiff-5b429a",
+                    "name": "Lilyana Latiff",
+                    "title": "Panel - NEF",
+                    "bio": "",
+                    "image_url": "https://imgstore.org/a/6pb0kgnh0988",
+                    "speaker_type": "SPEAKER",
+                    "presentation_title": "Panel",
+                    "presentation_description": "",
+                    "presentation_slide_url": "",
+                    "presentation_video_url": "",
+                    "poster_url": ""
+                },
+                {
+                    "speaker_id": "sham-hardy-1e07a1",
+                    "name": "Sham Hardy",
+                    "title": "Panel - TechTamu",
+                    "bio": "I'm a Swiss Army knife of creativity & design!",
+                    "image_url": "https://imgstore.org/a/6pb0lnvc3lqc",
+                    "speaker_type": "SPEAKER",
+                    "presentation_title": "Panel",
+                    "presentation_description": "",
+                    "presentation_slide_url": "",
+                    "presentation_video_url": "",
+                    "poster_url": ""
+                },
+                {
+                    "speaker_id": "engku-helmy-63cb75",
+                    "name": "Engku Helmy",
+                    "title": "Host",
+                    "bio": "Rebuilding the boring expertise with artificial intelligence",
+                    "image_url": "https://imgstore.org/a/6pb0nduekj9f",
+                    "speaker_type": "SPEAKER",
+                    "presentation_title": "Panel",
+                    "presentation_description": "",
+                    "presentation_slide_url": "",
+                    "presentation_video_url": "",
+                    "poster_url": ""
+                },
+                {
+                    "speaker_id": "aiman-hakim-9884b7",
+                    "name": "Aiman Hakim",
+                    "title": "Panel - Business Strategist | Investor",
+                    "bio": "",
+                    "image_url": "https://imgstore.org/a/6pb12rofqcfp",
+                    "speaker_type": "SPEAKER",
+                    "presentation_title": "Panel",
+                    "presentation_description": "",
+                    "presentation_slide_url": "",
+                    "presentation_video_url": "",
+                    "poster_url": ""
+                },
+                {
+                    "speaker_id": "maui-sabily-3ec136",
+                    "name": "Maui Sabily",
+                    "title": "MOSC",
+                    "bio": "Wakil Open Source",
+                    "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwOLewRtNxhlN2-BgnpT9lmT07EmIpAB0mTcmKwoejqQ&s=10",
+                    "speaker_type": "SPEAKER",
+                    "presentation_title": "Panel",
+                    "presentation_description": "",
+                    "presentation_slide_url": "",
+                    "presentation_video_url": "",
+                    "poster_url": ""
+                }
+            ]
+        },
+        {
+            "id": "nadi-kerteh-5-kelas-cuti-sekolah",
+            "status": "active",
+            "nama_event": "Workshop: NADI KERTEH 5  KELAS CUTI SEKOLAH",
+            "nama_lokasi": "NADI Felda Kerteh 5",
+            "pin_lokasi": "https://share.google/ZdW3J0mtIVvv83abm",
+            "tarikh": "2026-12-28",
+            "masa": "09:00 - 13:00",
+            "kehadiran": "0 Hadir / 20 maks",
+            "ringkasan": "Nak Tambah Pelanggan Bisnes Dari Rumah? Jom Bina Landing Page Sendiri! 🚀\n\nKhas untuk penduduk, peniaga kecil & usahawan di Felda Kerteh 5 — pelajari cara membina laman jualan yang ada gambar produk, harga dan terus masuk WhatsApp pelanggan menggunakan AI, diterbitkan percuma di GitHub Pages.\n\nCuti Sekolah Lebih Bermanfaat — Anak Belajar Bina Game Sendiri! 🎮🧠\n\nAjak anak-anak & pelajar di Felda Kerteh 5 sertai bengkel praktikal membina permainan HTML5 menggunakan AI secara PERCUMA di NADI Felda Kerteh 5. Dari idea kreatif hingga terbit dalam talian!",
+            "banner": "https://drive.google.com/thumbnail?id=11YEV3jfplhL76vEC4YXh4r89zRr7X_Jc&sz=w1000",
+            "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/nadi-kerteh-5-kelas-cuti-sekolah",
+            "speakers": [
+                {
+                    "speaker_id": "maui-sabily-3ec136",
+                    "name": "Maui Sabily",
+                    "title": "MOSC",
+                    "bio": "Wakil Open Source",
+                    "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwOLewRtNxhlN2-BgnpT9lmT07EmIpAB0mTcmKwoejqQ&s=10",
+                    "speaker_type": "SPEAKER",
+                    "presentation_title": "Panel",
+                    "presentation_description": "",
+                    "presentation_slide_url": "",
+                    "presentation_video_url": "",
+                    "poster_url": ""
+                },
+                {
+                    "speaker_id": "engku-helmy-63cb75",
+                    "name": "Engku Helmy",
+                    "title": "Host",
+                    "bio": "Rebuilding the boring expertise with artificial intelligence",
+                    "image_url": "https://imgstore.org/a/6pb0nduekj9f",
+                    "speaker_type": "SPEAKER",
+                    "presentation_title": "Panel",
+                    "presentation_description": "",
+                    "presentation_slide_url": "",
+                    "presentation_video_url": "",
+                    "poster_url": ""
+                }
+            ]
+        }
+    ],
+    "attendees": [
+        {
+            "event_id": "karyatech-workshop-yayasan-pahang",
+            "attendee_name": "Soire Meira",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-13T08:07:15.794Z"
+        },
+        {
+            "event_id": "karyatech-workshop-yayasan-pahang",
+            "attendee_name": "Engku Helmy",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-13T07:23:06.064Z"
+        },
+        {
+            "event_id": "karyatech-workshop-yayasan-pahang",
+            "attendee_name": "Mohd Hafidz bin Ithnin",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-13T11:49:46.975Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Khairulnizam Zaidi",
+            "organization": "",
+            "rsvp_status": "maybe",
+            "updated_at": "2026-12-13T15:22:38.654Z"
+        },
+        {
+            "event_id": "karyatech-workshop-yayasan-pahang",
+            "attendee_name": "Yadiy Ahmad",
+            "organization": "",
+            "rsvp_status": "maybe",
+            "updated_at": "2026-12-14T04:14:20.597Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Ahmad Fauzan Ariffin",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T02:20:58.989Z"
+        },
+        {
+            "event_id": "karyatech-workshop-yayasan-pahang",
+            "attendee_name": "Muhammad Danial Aidil Bin Jaffar",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T04:30:41.782Z"
+        },
+        {
+            "event_id": "karyatech-workshop-yayasan-pahang",
+            "attendee_name": "Raventharan Ramasamy",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T04:32:15.612Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Ariessa Razali",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T05:01:13.826Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Mohd Shaiza Ibrahim",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T05:03:40.590Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Luqman",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T05:06:21.185Z"
+        },
+        {
+            "event_id": "karyatech-workshop-yayasan-pahang",
+            "attendee_name": "Nik Mohd Izual Nik Ibrahim",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T05:09:57.198Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Ahmad Hathim",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T05:10:10.648Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Mohd Jazli",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T05:48:51.341Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Hisham Aderis",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T06:06:03.958Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Nurliyana Karim",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T06:12:32.987Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Nurul Nadia Norazri",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T07:07:12.053Z"
+        },
+        {
+            "event_id": "karyatech-workshop-yayasan-pahang",
+            "attendee_name": "Natasha Jalin",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T07:10:30.800Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "HUSSIN KHAN",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T07:15:18.856Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Zaid Hakimi",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T07:16:37.698Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Muhammad Faris",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T07:35:35.755Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Bella",
+            "organization": "",
+            "rsvp_status": "maybe",
+            "updated_at": "2026-12-14T07:40:48.216Z"
+        },
+        {
+            "event_id": "karyatech-workshop-yayasan-pahang",
+            "attendee_name": "Haniff Riza Bin Abdul Hadi",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T08:00:19.545Z"
+        },
+        {
+            "event_id": "karyatech-workshop-yayasan-pahang",
+            "attendee_name": "Mohd Azlisham Bin Samsudin",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T08:34:02.837Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Reez Rahman",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-14T09:57:16.257Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Nizar Hazani",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-15T05:19:03.795Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Muhamad Aiman bin Mohd Rosly",
+            "organization": "",
+            "rsvp_status": "maybe",
+            "updated_at": "2026-12-15T17:27:02.084Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Lokman Hakim",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-15T18:17:05.901Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Sham Hardy",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T02:49:20.426Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Alisa Zulaikha",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T03:41:37.570Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Zahin",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T03:42:22.564Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Abang Khadafi",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T03:42:45.192Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Amer Aizam",
+            "organization": "",
+            "rsvp_status": "maybe",
+            "updated_at": "2026-12-16T03:49:50.932Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Aliff Nashreef",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T04:10:06.167Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Emman Faissal",
+            "organization": "",
+            "rsvp_status": "maybe",
+            "updated_at": "2026-12-16T04:52:07.512Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Solah Idris",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T05:22:48.400Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Kyrel Mizam",
+            "organization": "",
+            "rsvp_status": "maybe",
+            "updated_at": "2026-12-16T05:32:19.490Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Danish Iskandar",
+            "organization": "",
+            "rsvp_status": "maybe",
+            "updated_at": "2026-12-16T05:37:45.810Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Malek",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T05:43:58.831Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Muhammad Muinuddin",
+            "organization": "",
+            "rsvp_status": "maybe",
+            "updated_at": "2026-12-16T05:44:37.688Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "thaqif zlfth",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T05:57:32.176Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Amar Asyraf",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T06:32:21.561Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Soire Meira",
+            "organization": "",
+            "rsvp_status": "maybe",
+            "updated_at": "2026-12-16T06:39:55.587Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "mr salam",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T06:58:44.853Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Huzairi Pakciklocation",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T08:17:50.156Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Jookaplee Shaaibon",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T08:24:09.185Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Ainaa Dalila Erwan",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T09:36:22.540Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Iszuddin Ismail",
+            "organization": "",
+            "rsvp_status": "not_going",
+            "updated_at": "2026-12-16T10:33:24.751Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Zia",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T10:51:42.502Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Khairul 259",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T11:29:12.389Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Chan Seng Choon",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T12:03:48.532Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Muhammad Khalil bin Helmy",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T17:30:57.214Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Joni Ahmed",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-16T22:56:29.224Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Nur Afiqah",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-17T00:09:05.432Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Irdeena Leo",
+            "organization": "",
+            "rsvp_status": "not_going",
+            "updated_at": "2026-12-17T04:12:08.793Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Normazlina (Admin) Md Nor",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-17T05:47:17.875Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Fatani Rosli",
+            "organization": "",
+            "rsvp_status": "maybe",
+            "updated_at": "2026-12-17T07:22:19.995Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Farhan Mohamad Rodzi",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-17T10:41:14.329Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Mindra Learning Resources",
+            "organization": "",
+            "rsvp_status": "not_going",
+            "updated_at": "2026-12-17T10:55:24.350Z"
+        },
+        {
+            "event_id": "meetup-meet-grill-1st",
+            "attendee_name": "Levi Thum",
+            "organization": "",
+            "rsvp_status": "confirmed",
+            "updated_at": "2026-12-17T12:50:41.663Z"
+        }
+    ]
 }
