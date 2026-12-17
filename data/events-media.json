@@ -1,17 +1,22 @@
 {
-  "evt-01": {
-    "banner": "assets/img/events/s-21-12-2026.jpg",
+  "karyatech-workshop-yayasan-pahang": {
     "media": {
       "type": "image",
-      "url": "assets/img/events/b-21-12-2026.jpg"
+      "id": "1pD4SvZN63p3b7tkpPE0ZZQSzuKNNUpxx"
     },
     "slides": []
   },
-  "evt-02": {
-    "banner": "assets/img/events/s-22-12-2026.jpg",
+  "meetup-meet-grill-1st": {
     "media": {
       "type": "image",
-      "url": "assets/img/events/b-22-12-2026.jpg"
+      "id": "1N743zP_UUjLaRrnq_sjDyOYrzPBvkZmS"
+    },
+    "slides": []
+  },
+  "nadi-kerteh-5-kelas-cuti-sekolah": {
+    "media": {
+      "type": "image",
+      "id": "11YEV3jfplhL76vEC4YXh4r89zRr7X_Jc"
     },
     "slides": []
   }

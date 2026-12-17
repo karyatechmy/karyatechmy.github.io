@@ -5,6 +5,7 @@
   "use strict";
 
   const PAGE_SIZE = 5;
+  const DEFAULT_DRIVE_IMAGE_ID = "1pD4SvZN63p3b7tkpPE0ZZQSzuKNNUpxx";
   let allEvents = [];
   let filteredEvents = [];
   let rsvpData = { updated_at: null, summary: null, events: [], attendees: [] };
@@ -106,6 +107,17 @@
     return null;
   }
 
+  function driveImageUrl(idOrUrl) {
+    const val = String(idOrUrl || "").trim();
+    if (!val) {
+      return `https://drive.google.com/thumbnail?id=${DEFAULT_DRIVE_IMAGE_ID}&sz=w1000`;
+    }
+    if (/^https?:\/\//i.test(val) || val.includes("/")) {
+      return val;
+    }
+    return `https://drive.google.com/thumbnail?id=${encodeURIComponent(val)}&sz=w1000`;
+  }
+
   function isActiveEvent(evt) {
     return String(evt && evt.status ? evt.status : "").trim().toLowerCase() === "active";
   }
@@ -113,6 +125,25 @@
   function normalizeEvent(raw) {
     const id = raw && (raw.id || raw.event_id || "");
     const localMedia = (id && localMediaMap[id]) || {};
+    const rawMedia = localMedia.media || raw.media || null;
+
+    let resolvedMedia = null;
+    if (rawMedia && rawMedia.type === "youtube") {
+      resolvedMedia = rawMedia;
+    } else {
+      const mediaSource = rawMedia ? rawMedia.id || rawMedia.url : "";
+      resolvedMedia = {
+        type: "image",
+        url: driveImageUrl(mediaSource || DEFAULT_DRIVE_IMAGE_ID),
+      };
+    }
+
+    const rawSlides = Array.isArray(localMedia.slides)
+      ? localMedia.slides
+      : Array.isArray(raw.slides)
+        ? raw.slides
+        : [];
+
     return {
       ...raw,
       id,
@@ -124,15 +155,11 @@
       masa: raw.masa || raw.time || "-",
       kehadiran: raw.kehadiran || raw.attendance || "-",
       ringkasan: raw.ringkasan || raw.description || raw.summary || "",
-      banner: raw.banner || localMedia.banner || "assets/img/logo-with-text.jpg",
+      banner: raw.banner || driveImageUrl(DEFAULT_DRIVE_IMAGE_ID),
       link_rsvp: raw.link_rsvp || raw.rsvp_url || "",
       speakers: Array.isArray(raw.speakers) ? raw.speakers : [],
-      media: localMedia.media || raw.media || null,
-      slides: Array.isArray(localMedia.slides)
-        ? localMedia.slides
-        : Array.isArray(raw.slides)
-          ? raw.slides
-          : [],
+      media: resolvedMedia,
+      slides: rawSlides.filter(Boolean).map(driveImageUrl),
     };
   }
 
@@ -425,8 +452,14 @@
       bodyEl.appendChild(ytWrap);
     } else {
       const mainImg = el("img", "modal-main-img");
-      mainImg.src = (evt.media && evt.media.url) || evt.banner || "assets/img/logo-with-text.jpg";
+      mainImg.src = (evt.media && evt.media.url) || driveImageUrl(DEFAULT_DRIVE_IMAGE_ID);
       mainImg.alt = evt.nama_event || "Gambar Utama Acara";
+      mainImg.addEventListener("error", () => {
+        if (!mainImg.dataset.fallback) {
+          mainImg.dataset.fallback = "1";
+          mainImg.src = driveImageUrl(DEFAULT_DRIVE_IMAGE_ID);
+        }
+      });
       bodyEl.appendChild(mainImg);
     }
 
