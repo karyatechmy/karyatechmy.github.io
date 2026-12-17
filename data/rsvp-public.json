@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-17T07:16:35.282Z",
+  "updated_at": "2026-12-17T09:02:25.138Z",
   "summary": {
-    "total": 56,
+    "total": 57,
     "confirmed": 44,
-    "maybe": 10,
+    "maybe": 11,
     "not_going": 2
   },
   "rate_limit": {
     "limit_per_day": 24,
     "min_interval_seconds": 3600,
-    "remaining_today": 22,
-    "next_allowed_at": "2026-12-17T08:16:35.282Z"
+    "remaining_today": 21,
+    "next_allowed_at": "2026-12-17T10:02:25.138Z"
   },
   "events": [
     {
@@ -440,6 +440,13 @@
       "organization": "",
       "rsvp_status": "confirmed",
       "updated_at": "2026-12-17T05:47:17.875Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-1st",
+      "attendee_name": "Fatani Rosli",
+      "organization": "",
+      "rsvp_status": "maybe",
+      "updated_at": "2026-12-17T07:22:19.995Z"
     }
   ]
 }
