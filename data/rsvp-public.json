@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-17T05:40:05.050Z",
+  "updated_at": "2026-12-17T07:16:35.282Z",
   "summary": {
-    "total": 55,
-    "confirmed": 43,
+    "total": 56,
+    "confirmed": 44,
     "maybe": 10,
     "not_going": 2
   },
   "rate_limit": {
     "limit_per_day": 24,
     "min_interval_seconds": 3600,
-    "remaining_today": 23,
-    "next_allowed_at": "2026-12-17T06:40:05.050Z"
+    "remaining_today": 22,
+    "next_allowed_at": "2026-12-17T08:16:35.282Z"
   },
   "events": [
     {
@@ -33,7 +33,7 @@
       "pin_lokasi": "https://maps.google.com/?q=1+Powerhouse,Bandar+Utama,Petaling+Jaya",
       "tarikh": "2026-12-22",
       "masa": "11:00 - 16:15",
-      "kehadiran": "34 Hadir / 50 maks",
+      "kehadiran": "35 Hadir / 50 maks",
       "ringkasan": "Sesi perjumpaan rasmi pertama komuniti KaryaTech bersama wakil MOSC, komuniti sumber terbuka, dan rakan industri untuk membincangkan hala tuju Vibe-to-Value Pipeline."
     },
     {
@@ -433,6 +433,13 @@
       "organization": "",
       "rsvp_status": "not_going",
       "updated_at": "2026-12-17T04:12:08.793Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-1st",
+      "attendee_name": "Normazlina (Admin) Md Nor",
+      "organization": "",
+      "rsvp_status": "confirmed",
+      "updated_at": "2026-12-17T05:47:17.875Z"
     }
   ]
 }
