@@ -307,12 +307,18 @@
     pageItems.forEach((evt) => {
       const card = el("article", "event-card");
 
-      // Banner
+      // Card Media (from events-media.json, fallback to default Drive image)
       const bannerWrap = el("div", "event-banner");
       const img = document.createElement("img");
-      img.src = evt.banner || "assets/img/logo-with-text.jpg";
-      img.alt = evt.nama_event || "Banner Acara";
+      img.src = (evt.media && evt.media.url) || driveImageUrl(DEFAULT_DRIVE_IMAGE_ID);
+      img.alt = evt.nama_event || "Media Acara";
       img.loading = "lazy";
+      img.addEventListener("error", () => {
+        if (!img.dataset.fallback) {
+          img.dataset.fallback = "1";
+          img.src = driveImageUrl(DEFAULT_DRIVE_IMAGE_ID);
+        }
+      });
       bannerWrap.appendChild(img);
 
       const hasYouTube = evt.media && evt.media.type === "youtube" && extractYouTubeId(evt.media.url);
@@ -452,8 +458,8 @@
       bodyEl.appendChild(ytWrap);
     } else {
       const mainImg = el("img", "modal-main-img");
-      mainImg.src = (evt.media && evt.media.url) || driveImageUrl(DEFAULT_DRIVE_IMAGE_ID);
-      mainImg.alt = evt.nama_event || "Gambar Utama Acara";
+      mainImg.src = evt.banner || driveImageUrl(DEFAULT_DRIVE_IMAGE_ID);
+      mainImg.alt = evt.nama_event || "Banner Utama Acara";
       mainImg.addEventListener("error", () => {
         if (!mainImg.dataset.fallback) {
           mainImg.dataset.fallback = "1";
