@@ -7,7 +7,8 @@
   const PAGE_SIZE = 5;
   let allEvents = [];
   let filteredEvents = [];
-  let rsvpData = { updated_at: null, summary: null, attendees: [] };
+  let rsvpData = { updated_at: null, summary: null, events: [], attendees: [] };
+  let localMediaMap = {};
   let currentPage = 1;
   let slideTimer = null;
 
@@ -103,6 +104,30 @@
 
   function isActiveEvent(evt) {
     return String(evt && evt.status ? evt.status : "").trim().toLowerCase() === "active";
+  }
+
+  function normalizeEvent(raw) {
+    const id = raw && (raw.id || raw.event_id || "");
+    const localMedia = (id && localMediaMap[id]) || {};
+    return {
+      ...raw,
+      id,
+      status: raw.status || "",
+      nama_event: raw.nama_event || raw.title || raw.name || "-",
+      nama_lokasi: raw.nama_lokasi || raw.location || "-",
+      pin_lokasi: raw.pin_lokasi || raw.map_url || raw.pin_url || "",
+      tarikh: raw.tarikh || raw.date || "-",
+      masa: raw.masa || raw.time || "-",
+      kehadiran: raw.kehadiran || raw.speakers || raw.attendance || "-",
+      ringkasan: raw.ringkasan || raw.description || raw.summary || "",
+      banner: localMedia.banner || raw.banner || "assets/img/logo-with-text.jpg",
+      media: localMedia.media || raw.media || null,
+      slides: Array.isArray(localMedia.slides)
+        ? localMedia.slides
+        : Array.isArray(raw.slides)
+          ? raw.slides
+          : [],
+    };
   }
 
   function getEventRsvp(eventId) {
@@ -505,25 +530,45 @@
     const countEl = document.getElementById("event-count");
 
     try {
-      const [evtResult, rsvpResult] = await Promise.allSettled([
+      const [evtResult, rsvpResult, mediaResult] = await Promise.allSettled([
         fetch(url, { cache: "no-store" }),
         fetch("data/rsvp-public.json", { cache: "no-store" }),
+        fetch("data/events-media.json", { cache: "no-store" }),
       ]);
 
-      if (evtResult.status !== "fulfilled" || !evtResult.value.ok) {
+      localMediaMap = {};
+      if (mediaResult.status === "fulfilled" && mediaResult.value.ok) {
+        const parsedMedia = await mediaResult.value.json();
+        if (parsedMedia && typeof parsedMedia === "object") {
+          localMediaMap = parsedMedia;
+        }
+      }
+
+      if (rsvpResult.status === "fulfilled" && rsvpResult.value.ok) {
+        const parsedRsvp = await rsvpResult.value.json();
+        if (parsedRsvp && typeof parsedRsvp === "object") {
+          rsvpData = {
+            updated_at: parsedRsvp.updated_at || null,
+            summary: parsedRsvp.summary || null,
+            events: Array.isArray(parsedRsvp.events) ? parsedRsvp.events : [],
+            attendees: Array.isArray(parsedRsvp.attendees) ? parsedRsvp.attendees : [],
+          };
+        }
+      }
+
+      let rawEvents = [];
+      if (rsvpData.events.length > 0) {
+        rawEvents = rsvpData.events;
+      } else if (evtResult.status === "fulfilled" && evtResult.value.ok) {
+        rawEvents = await evtResult.value.json();
+      } else {
         const status = evtResult.status === "fulfilled" ? evtResult.value.status : "NETWORK";
         throw new Error(`HTTP ${status}`);
       }
 
-      const rawEvents = await evtResult.value.json();
-      allEvents = Array.isArray(rawEvents) ? rawEvents.filter(isActiveEvent) : [];
-
-      if (rsvpResult.status === "fulfilled" && rsvpResult.value.ok) {
-        const parsedRsvp = await rsvpResult.value.json();
-        if (parsedRsvp && Array.isArray(parsedRsvp.attendees)) {
-          rsvpData = parsedRsvp;
-        }
-      }
+      allEvents = Array.isArray(rawEvents)
+        ? rawEvents.map(normalizeEvent).filter(isActiveEvent)
+        : [];
 
       const searchVal = document.getElementById("event-search")?.value || "";
       filterEvents(searchVal);

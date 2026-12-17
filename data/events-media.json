@@ -1,0 +1,18 @@
+{
+  "evt-01": {
+    "banner": "assets/img/events/s-21-12-2026.jpg",
+    "media": {
+      "type": "image",
+      "url": "assets/img/events/b-21-12-2026.jpg"
+    },
+    "slides": []
+  },
+  "evt-02": {
+    "banner": "assets/img/events/s-22-12-2026.jpg",
+    "media": {
+      "type": "image",
+      "url": "assets/img/events/b-22-12-2026.jpg"
+    },
+    "slides": []
+  }
+}
