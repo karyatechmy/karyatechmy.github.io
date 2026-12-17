@@ -24,9 +24,11 @@
       lblLocation: "Lokasi",
       lblDate: "Tarikh",
       lblTime: "Masa",
-      lblAttendance: "Kehadiran / Speaker",
+      lblAttendance: "Kehadiran",
       mapLink: "Pin Lokasi (Google Maps) ↗",
       btnDetail: "Butiran Penuh & Galeri",
+      btnRsvp: "RSVP Sekarang ↗",
+      speakersTitle: "Barisan Speaker / Panel",
       slidesTitle: "Galeri Acara",
       slidesPending: "Akan Datang Selepas Selesai",
       prev: "Sebelum",
@@ -51,9 +53,11 @@
       lblLocation: "Location",
       lblDate: "Date",
       lblTime: "Time",
-      lblAttendance: "Speakers / Industry",
+      lblAttendance: "Attendance",
       mapLink: "Map Pin (Google Maps) ↗",
       btnDetail: "Full Details & Gallery",
+      btnRsvp: "RSVP Now ↗",
+      speakersTitle: "Speakers / Panelists",
       slidesTitle: "Event Gallery",
       slidesPending: "Coming Soon After Event Completion",
       prev: "Prev",
@@ -118,9 +122,11 @@
       pin_lokasi: raw.pin_lokasi || raw.map_url || raw.pin_url || "",
       tarikh: raw.tarikh || raw.date || "-",
       masa: raw.masa || raw.time || "-",
-      kehadiran: raw.kehadiran || raw.speakers || raw.attendance || "-",
+      kehadiran: raw.kehadiran || raw.attendance || "-",
       ringkasan: raw.ringkasan || raw.description || raw.summary || "",
-      banner: localMedia.banner || raw.banner || "assets/img/logo-with-text.jpg",
+      banner: raw.banner || localMedia.banner || "assets/img/logo-with-text.jpg",
+      link_rsvp: raw.link_rsvp || raw.rsvp_url || "",
+      speakers: Array.isArray(raw.speakers) ? raw.speakers : [],
       media: localMedia.media || raw.media || null,
       slides: Array.isArray(localMedia.slides)
         ? localMedia.slides
@@ -195,11 +201,15 @@
       filteredEvents = allEvents.slice();
     } else {
       filteredEvents = allEvents.filter((item) => {
+        const speakerNames = Array.isArray(item.speakers)
+          ? item.speakers.map((s) => `${s.name || ""} ${s.title || ""}`).join(" ")
+          : "";
         const hay = [
           item.nama_event,
           item.nama_lokasi,
           item.kehadiran,
           item.tarikh,
+          speakerNames,
         ]
           .join(" ")
           .toLowerCase();
@@ -208,6 +218,39 @@
     }
     currentPage = 1;
     renderList();
+  }
+
+  function buildSpeakersBlock(speakers, isCompact) {
+    const valid = Array.isArray(speakers)
+      ? speakers.filter((s) => s && (s.name || s.title))
+      : [];
+    if (valid.length === 0) return null;
+
+    const wrap = el("div", isCompact ? "event-speakers-row" : "modal-speakers-grid");
+    valid.forEach((sp) => {
+      const card = el("div", isCompact ? "speaker-chip" : "speaker-card");
+      const img = document.createElement("img");
+      img.className = "speaker-avatar";
+      img.src = sp.image_url || "assets/img/logo.png";
+      img.alt = sp.name || "Speaker";
+      img.loading = "lazy";
+      img.addEventListener("error", () => {
+        if (!img.dataset.fallback) {
+          img.dataset.fallback = "1";
+          img.src = "assets/img/logo.png";
+        }
+      });
+      card.appendChild(img);
+
+      const info = el("div", "speaker-info");
+      info.appendChild(el("span", "speaker-name", sp.name || "-"));
+      if (sp.title) {
+        info.appendChild(el("span", "speaker-title", sp.title));
+      }
+      card.appendChild(info);
+      wrap.appendChild(card);
+    });
+    return wrap;
   }
 
   function renderList() {
@@ -291,12 +334,25 @@
 
       body.appendChild(meta);
 
+      const speakersBlock = buildSpeakersBlock(evt.speakers, true);
+      if (speakersBlock) {
+        body.appendChild(speakersBlock);
+      }
+
       const rsvp = getEventRsvp(evt.id);
       const actions = el("div", "event-actions");
       const detailBtn = el("button", "btn btn-primary btn-sm", labels.btnDetail);
       detailBtn.type = "button";
       detailBtn.addEventListener("click", () => openModal(evt));
       actions.appendChild(detailBtn);
+
+      if (evt.link_rsvp) {
+        const rsvpLink = el("a", "btn btn-outline btn-sm", labels.btnRsvp);
+        rsvpLink.href = evt.link_rsvp;
+        rsvpLink.target = "_blank";
+        rsvpLink.rel = "noopener noreferrer";
+        actions.appendChild(rsvpLink);
+      }
 
       const rsvpPills = el("div", "rsvp-summary-pills mono");
       rsvpPills.appendChild(el("span", "rsvp-pill is-confirmed", `${labels.rsvpConfirmed}: ${rsvp.confirmed}`));
@@ -402,6 +458,22 @@
       meta.appendChild(d);
     });
     bodyEl.appendChild(meta);
+
+    if (evt.link_rsvp) {
+      const modalCtaWrap = el("div", "modal-rsvp-cta");
+      const rsvpLink = el("a", "btn btn-primary btn-sm", labels.btnRsvp);
+      rsvpLink.href = evt.link_rsvp;
+      rsvpLink.target = "_blank";
+      rsvpLink.rel = "noopener noreferrer";
+      modalCtaWrap.appendChild(rsvpLink);
+      bodyEl.appendChild(modalCtaWrap);
+    }
+
+    const modalSpeakers = buildSpeakersBlock(evt.speakers, false);
+    if (modalSpeakers) {
+      bodyEl.appendChild(el("h3", "mono", labels.speakersTitle));
+      bodyEl.appendChild(modalSpeakers);
+    }
 
     // 2b. RSVP Summary & Attendees List
     const rsvp = getEventRsvp(evt.id);

@@ -1623,6 +1623,83 @@ body {
   color: var(--text-muted);
 }
 
+/* Speakers (Rounded Avatars) & RSVP CTA */
+.event-speakers-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.15rem;
+}
+
+.speaker-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.65rem 0.3rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-tinted);
+}
+
+.speaker-chip .speaker-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--royal-border);
+  background: #ffffff;
+}
+
+.modal-speakers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.speaker-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 8px);
+  background: #ffffff;
+}
+
+.speaker-card .speaker-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid var(--royal-border);
+  background: #ffffff;
+}
+
+.speaker-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.speaker-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.speaker-title {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.modal-rsvp-cta {
+  margin: 0.75rem 0;
+}
+
 @media (max-width: 880px) {
   .stories-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
