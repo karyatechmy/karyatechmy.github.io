@@ -1,0 +1,56 @@
+name: Sync Public RSVP Data
+
+on:
+  schedule:
+    # Run once every hour (at minute 15) to respect the 1 req/hour & 24 req/day limit
+    - cron: "15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-rsvp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch public RSVP JSON
+        env:
+          RSVP_API_KEY: ${{ secrets.RSVP_API_KEY }}
+        run: |
+          if [ -z "$RSVP_API_KEY" ]; then
+            echo "::error::RSVP_API_KEY secret is not set."
+            exit 1
+          fi
+
+          URL="https://script.google.com/macros/s/AKfycbwVQ8d6cBJ8U-xWZhu-eNqdSLO8xETOd3rgkPxZxqZqpZUABrt7ywUmTskhMzY2xD5dWw/exec?action=publicRsvp&api_key=${RSVP_API_KEY}"
+          curl -fsSL "$URL" -o /tmp/rsvp-raw.json
+
+          python3 - << 'PYEOF'
+          import json, sys
+
+          with open("/tmp/rsvp-raw.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          if not isinstance(data, dict) or data.get("error") or "attendees" not in data:
+              print("Unexpected API response, keeping existing cached file:", data, file=sys.stderr)
+              sys.exit(1)
+
+          with open("data/rsvp-public.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+          PYEOF
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet data/rsvp-public.json; then
+            echo "No changes to data/rsvp-public.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rsvp-public.json
+          git commit -m "chore(data): sync public RSVP data"
+          git push

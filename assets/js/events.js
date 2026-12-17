@@ -7,6 +7,7 @@
   const PAGE_SIZE = 5;
   let allEvents = [];
   let filteredEvents = [];
+  let rsvpData = { updated_at: null, summary: null, attendees: [] };
   let currentPage = 1;
   let slideTimer = null;
 
@@ -31,6 +32,12 @@
       next: "Seterusnya",
       videoBadge: "VIDEO YOUTUBE",
       photoBadge: "GALERI FOTO",
+      activeBadge: "AKTIF",
+      rsvpTitle: "Senarai RSVP",
+      rsvpConfirmed: "Hadir",
+      rsvpMaybe: "Mungkin",
+      rsvpEmpty: "Belum ada RSVP direkodkan buat masa ini.",
+      rsvpUpdated: "Dikemaskini",
     },
     en: {
       kicker: "02 // CALENDAR & DEMO DAY",
@@ -52,6 +59,12 @@
       next: "Next",
       videoBadge: "YOUTUBE VIDEO",
       photoBadge: "PHOTO GALLERY",
+      activeBadge: "ACTIVE",
+      rsvpTitle: "RSVP Attendees",
+      rsvpConfirmed: "Confirmed",
+      rsvpMaybe: "Maybe",
+      rsvpEmpty: "No RSVPs recorded yet.",
+      rsvpUpdated: "Updated",
     },
   };
 
@@ -86,6 +99,57 @@
       return null;
     }
     return null;
+  }
+
+  function isActiveEvent(evt) {
+    return String(evt && evt.status ? evt.status : "").trim().toLowerCase() === "active";
+  }
+
+  function getEventRsvp(eventId) {
+    const id = String(eventId || "").trim().toLowerCase();
+    const list = Array.isArray(rsvpData && rsvpData.attendees) ? rsvpData.attendees : [];
+    const matched = id
+      ? list.filter((item) => String(item.event_id || "").trim().toLowerCase() === id)
+      : [];
+
+    let confirmed = 0;
+    let maybe = 0;
+    let notGoing = 0;
+    const visible = [];
+
+    matched.forEach((item) => {
+      const status = String(item.rsvp_status || "").trim().toLowerCase();
+      if (status === "confirmed") {
+        confirmed += 1;
+        visible.push(item);
+      } else if (status === "maybe") {
+        maybe += 1;
+        visible.push(item);
+      } else if (status === "not_going") {
+        notGoing += 1;
+      }
+    });
+
+    return {
+      confirmed,
+      maybe,
+      notGoing,
+      total: matched.length,
+      attendees: visible,
+    };
+  }
+
+  function formatUpdatedAt(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso);
+    return d.toLocaleString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
   }
 
   function applyStaticLabels() {
@@ -163,7 +227,10 @@
 
       // Body
       const body = el("div", "event-body");
-      body.appendChild(el("h2", "", evt.nama_event));
+      const titleRow = el("div", "event-title-row");
+      titleRow.appendChild(el("h2", "", evt.nama_event));
+      titleRow.appendChild(el("span", "event-status-badge mono", labels.activeBadge));
+      body.appendChild(titleRow);
 
       const meta = el("dl", "event-meta-grid");
 
@@ -199,11 +266,18 @@
 
       body.appendChild(meta);
 
+      const rsvp = getEventRsvp(evt.id);
       const actions = el("div", "event-actions");
       const detailBtn = el("button", "btn btn-primary btn-sm", labels.btnDetail);
       detailBtn.type = "button";
       detailBtn.addEventListener("click", () => openModal(evt));
       actions.appendChild(detailBtn);
+
+      const rsvpPills = el("div", "rsvp-summary-pills mono");
+      rsvpPills.appendChild(el("span", "rsvp-pill is-confirmed", `${labels.rsvpConfirmed}: ${rsvp.confirmed}`));
+      rsvpPills.appendChild(el("span", "rsvp-pill is-maybe", `${labels.rsvpMaybe}: ${rsvp.maybe}`));
+      actions.appendChild(rsvpPills);
+
       body.appendChild(actions);
 
       card.appendChild(bannerWrap);
@@ -304,6 +378,44 @@
     });
     bodyEl.appendChild(meta);
 
+    // 2b. RSVP Summary & Attendees List
+    const rsvp = getEventRsvp(evt.id);
+    const rsvpHeader = el("div", "rsvp-section-header");
+    rsvpHeader.appendChild(el("h3", "mono", labels.rsvpTitle));
+    if (rsvpData && rsvpData.updated_at) {
+      rsvpHeader.appendChild(
+        el("span", "rsvp-updated mono", `${labels.rsvpUpdated}: ${formatUpdatedAt(rsvpData.updated_at)}`)
+      );
+    }
+    bodyEl.appendChild(rsvpHeader);
+
+    const modalRsvpPills = el("div", "rsvp-summary-pills mono");
+    modalRsvpPills.appendChild(el("span", "rsvp-pill is-confirmed", `${labels.rsvpConfirmed}: ${rsvp.confirmed}`));
+    modalRsvpPills.appendChild(el("span", "rsvp-pill is-maybe", `${labels.rsvpMaybe}: ${rsvp.maybe}`));
+    bodyEl.appendChild(modalRsvpPills);
+
+    if (rsvp.attendees.length === 0) {
+      bodyEl.appendChild(el("div", "empty-state", labels.rsvpEmpty));
+    } else {
+      const attList = el("ul", "rsvp-attendee-list");
+      rsvp.attendees.forEach((att) => {
+        const li = el("li", "rsvp-attendee-item");
+        const info = el("div", "rsvp-attendee-info");
+        info.appendChild(el("strong", "", att.attendee_name || "-"));
+        if (att.organization) {
+          info.appendChild(el("span", "rsvp-attendee-org", att.organization));
+        }
+        li.appendChild(info);
+        const statusKey = String(att.rsvp_status || "").trim().toLowerCase();
+        const badgeLabel = statusKey === "confirmed" ? labels.rsvpConfirmed : labels.rsvpMaybe;
+        li.appendChild(
+          el("span", `rsvp-pill mono ${statusKey === "confirmed" ? "is-confirmed" : "is-maybe"}`, badgeLabel)
+        );
+        attList.appendChild(li);
+      });
+      bodyEl.appendChild(attList);
+    }
+
     // 3. 5-Image Moving Carousel (or "Akan Datang Selepas Selesai" if no slides yet)
     const slides = Array.isArray(evt.slides) ? evt.slides.filter(Boolean).slice(0, 5) : [];
     bodyEl.appendChild(el("h3", "mono", labels.slidesTitle));
@@ -393,9 +505,26 @@
     const countEl = document.getElementById("event-count");
 
     try {
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      allEvents = await res.json();
+      const [evtResult, rsvpResult] = await Promise.allSettled([
+        fetch(url, { cache: "no-store" }),
+        fetch("data/rsvp-public.json", { cache: "no-store" }),
+      ]);
+
+      if (evtResult.status !== "fulfilled" || !evtResult.value.ok) {
+        const status = evtResult.status === "fulfilled" ? evtResult.value.status : "NETWORK";
+        throw new Error(`HTTP ${status}`);
+      }
+
+      const rawEvents = await evtResult.value.json();
+      allEvents = Array.isArray(rawEvents) ? rawEvents.filter(isActiveEvent) : [];
+
+      if (rsvpResult.status === "fulfilled" && rsvpResult.value.ok) {
+        const parsedRsvp = await rsvpResult.value.json();
+        if (parsedRsvp && Array.isArray(parsedRsvp.attendees)) {
+          rsvpData = parsedRsvp;
+        }
+      }
+
       const searchVal = document.getElementById("event-search")?.value || "";
       filterEvents(searchVal);
     } catch (_) {

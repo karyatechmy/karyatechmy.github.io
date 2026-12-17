@@ -1,6 +1,7 @@
 [
   {
     "id": "evt-01",
+    "status": "active",
     "nama_event": "Workshop with Yayasan Pahang",
     "nama_lokasi": "Kompleks Yayasan Pahang, Kuantan, Pahang",
     "pin_lokasi": "https://maps.google.com/?q=Kompleks+Yayasan+Pahang,Kuantan,Pahang",
@@ -17,6 +18,7 @@
   },
   {
     "id": "evt-02",
+    "status": "active",
     "nama_event": "Meetup: Meet & Greet 1st KaryaTech",
     "nama_lokasi": "Command Ground, 1 Powerhouse, Bandar Utama",
     "pin_lokasi": "https://maps.google.com/?q=1+Powerhouse,Bandar+Utama,Petaling+Jaya",
