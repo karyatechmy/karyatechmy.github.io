@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-17T14:12:01.765Z",
+  "updated_at": "2026-12-17T15:53:22.451Z",
   "summary": {
-    "total": 60,
-    "confirmed": 46,
+    "total": 61,
+    "confirmed": 47,
     "maybe": 11,
     "not_going": 3
   },
   "rate_limit": {
     "limit_per_day": 24,
     "min_interval_seconds": 3600,
-    "remaining_today": 18,
-    "next_allowed_at": "2026-12-17T15:12:01.765Z"
+    "remaining_today": 17,
+    "next_allowed_at": "2026-12-17T16:53:22.451Z"
   },
   "events": [
     {
@@ -63,7 +63,7 @@
       "pin_lokasi": "https://maps.google.com/?q=1+Powerhouse,Bandar+Utama,Petaling+Jaya",
       "tarikh": "2026-12-22",
       "masa": "11:00 - 16:15",
-      "kehadiran": "37 Hadir / 50 maks",
+      "kehadiran": "38 Hadir / 50 maks",
       "ringkasan": "Sesi perjumpaan rasmi pertama komuniti KaryaTech bersama wakil MOSC, komuniti sumber terbuka, dan rakan industri untuk membincangkan hala tuju Vibe-to-Value Pipeline.",
       "banner": "https://drive.google.com/thumbnail?id=1FL_zzNy1E3ro8kg8XWn9sSyrgjLDDfdr&sz=w1000",
       "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/meetup-meet-grill-1st",
@@ -110,7 +110,7 @@
         {
           "speaker_id": "sham-hardy-1e07a1",
           "name": "Sham Hardy",
-          "title": "Panel - TechTamu",
+          "title": "Panel - Techtamu",
           "bio": "I'm a Swiss Army knife of creativity & design!",
           "image_url": "https://imgstore.org/a/6pb0lnvc3lqc",
           "speaker_type": "SPEAKER",
@@ -610,6 +610,13 @@
       "organization": "",
       "rsvp_status": "confirmed",
       "updated_at": "2026-12-17T12:50:41.663Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-1st",
+      "attendee_name": "Nor Azam",
+      "organization": "",
+      "rsvp_status": "confirmed",
+      "updated_at": "2026-12-17T15:49:40.526Z"
     }
   ]
 }
