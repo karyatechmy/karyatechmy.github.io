@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-18T09:00:44.937Z",
+  "updated_at": "2026-12-18T10:55:51.373Z",
   "summary": {
-    "total": 62,
+    "total": 63,
     "confirmed": 48,
-    "maybe": 11,
+    "maybe": 12,
     "not_going": 3
   },
   "rate_limit": {
     "limit_per_day": 24,
     "min_interval_seconds": 3600,
-    "remaining_today": 14,
-    "next_allowed_at": "2026-12-18T10:00:44.937Z"
+    "remaining_today": 13,
+    "next_allowed_at": "2026-12-18T11:55:51.373Z"
   },
   "events": [
     {
@@ -678,6 +678,13 @@
       "organization": "",
       "rsvp_status": "confirmed",
       "updated_at": "2026-12-18T02:18:31.928Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-1st",
+      "attendee_name": "Zoul Miey",
+      "organization": "",
+      "rsvp_status": "maybe",
+      "updated_at": "2026-12-18T10:29:58.232Z"
     }
   ]
 }
