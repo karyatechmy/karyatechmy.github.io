@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-19T08:52:27.346Z",
+  "updated_at": "2026-12-19T10:45:51.565Z",
   "summary": {
-    "total": 64,
-    "confirmed": 49,
+    "total": 65,
+    "confirmed": 50,
     "maybe": 12,
     "not_going": 3
   },
   "rate_limit": {
     "limit_per_day": 24,
     "min_interval_seconds": 3600,
-    "remaining_today": 15,
-    "next_allowed_at": "2026-12-19T09:52:27.346Z"
+    "remaining_today": 14,
+    "next_allowed_at": "2026-12-19T11:45:51.565Z"
   },
   "events": [
     {
@@ -22,7 +22,7 @@
       "pin_lokasi": "https://maps.google.com/?q=Kompleks+Yayasan+Pahang,Kuantan,Pahang",
       "tarikh": "2026-12-21",
       "masa": "10:00 - 15:00",
-      "kehadiran": "9 Hadir",
+      "kehadiran": "10 Hadir",
       "ringkasan": "Bengkel praktikal KaryaTech bersama Yayasan Pahang dan komuniti peniaga bagi meneroka penyelesaian digital, automasi AI, dan pembangunan produk berimpak.",
       "banner": "https://karyatechmy.github.io/assets/img/events/b-21-12-2026.jpg",
       "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/karyatech-workshop-yayasan-pahang",
@@ -692,6 +692,13 @@
       "organization": "",
       "rsvp_status": "confirmed",
       "updated_at": "2026-12-18T14:13:27.039Z"
+    },
+    {
+      "event_id": "karyatech-workshop-yayasan-pahang",
+      "attendee_name": "syamsul mj",
+      "organization": "",
+      "rsvp_status": "confirmed",
+      "updated_at": "2026-12-19T09:31:47.940Z"
     }
   ]
 }
