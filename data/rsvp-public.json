@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2026-12-20T17:05:39.910Z",
+  "updated_at": "2026-12-20T18:59:24.833Z",
   "summary": {
     "total": 72,
     "confirmed": 57,
@@ -10,8 +10,8 @@
   "rate_limit": {
     "limit_per_day": 24,
     "min_interval_seconds": 3600,
-    "remaining_today": 23,
-    "next_allowed_at": "2026-12-20T18:05:39.910Z"
+    "remaining_today": 22,
+    "next_allowed_at": "2026-12-20T19:59:24.833Z"
   },
   "events": [
     {
