@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-20T13:03:26.062Z",
+  "updated_at": "2026-12-20T14:57:58.290Z",
   "summary": {
-    "total": 68,
-    "confirmed": 53,
+    "total": 71,
+    "confirmed": 56,
     "maybe": 12,
     "not_going": 3
   },
   "rate_limit": {
     "limit_per_day": 24,
     "min_interval_seconds": 3600,
-    "remaining_today": 12,
-    "next_allowed_at": "2026-12-20T14:03:26.062Z"
+    "remaining_today": 11,
+    "next_allowed_at": "2026-12-20T15:57:58.290Z"
   },
   "events": [
     {
@@ -63,7 +63,7 @@
       "pin_lokasi": "https://maps.google.com/?q=1+Powerhouse,Bandar+Utama,Petaling+Jaya",
       "tarikh": "2026-12-22",
       "masa": "11:00 - 16:15",
-      "kehadiran": "43 Hadir / 50 maks",
+      "kehadiran": "46 Hadir / 50 maks",
       "ringkasan": "Sesi perjumpaan rasmi pertama komuniti KaryaTech bersama wakil MOSC, komuniti sumber terbuka, dan rakan industri untuk membincangkan hala tuju Vibe-to-Value Pipeline.",
       "banner": "https://drive.google.com/thumbnail?id=1FL_zzNy1E3ro8kg8XWn9sSyrgjLDDfdr&sz=w1000",
       "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/meetup-meet-grill-1st",
@@ -208,19 +208,6 @@
           "title": "MOSC",
           "bio": "Penghulu Open Source Malaysia",
           "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdRyJImiw2Q0K3b0Y9O0Hd-tMbk5U7zWRTEronFE8dzA&s=10",
-          "speaker_type": "SPEAKER",
-          "presentation_title": "Panel",
-          "presentation_description": "",
-          "presentation_slide_url": "",
-          "presentation_video_url": "",
-          "poster_url": ""
-        },
-        {
-          "speaker_id": "maui-sabily-3ec136",
-          "name": "Maui Sabily",
-          "title": "MOSC",
-          "bio": "Wakil Open Source",
-          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwOLewRtNxhlN2-BgnpT9lmT07EmIpAB0mTcmKwoejqQ&s=10",
           "speaker_type": "SPEAKER",
           "presentation_title": "Panel",
           "presentation_description": "",
@@ -720,6 +707,27 @@
       "organization": "",
       "rsvp_status": "confirmed",
       "updated_at": "2026-12-20T12:35:41.604Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-1st",
+      "attendee_name": "Nazrin",
+      "organization": "",
+      "rsvp_status": "confirmed",
+      "updated_at": "2026-12-20T13:09:53.744Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-1st",
+      "attendee_name": "Wan Dinie",
+      "organization": "",
+      "rsvp_status": "confirmed",
+      "updated_at": "2026-12-20T13:12:38.457Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-1st",
+      "attendee_name": "Razak Ahmad",
+      "organization": "",
+      "rsvp_status": "confirmed",
+      "updated_at": "2026-12-20T13:42:24.155Z"
     }
   ]
 }
