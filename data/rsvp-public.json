@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2026-12-21T06:16:42.487Z",
+  "updated_at": "2026-12-21T08:31:55.100Z",
   "summary": {
     "total": 75,
     "confirmed": 60,
@@ -10,51 +10,10 @@
   "rate_limit": {
     "limit_per_day": 24,
     "min_interval_seconds": 3600,
-    "remaining_today": 15,
-    "next_allowed_at": "2026-12-21T07:16:42.487Z"
+    "remaining_today": 14,
+    "next_allowed_at": "2026-12-21T09:31:55.100Z"
   },
   "events": [
-    {
-      "id": "karyatech-workshop-yayasan-pahang",
-      "status": "active",
-      "nama_event": "Workshop: KaryaTech With Yayasan Pahang",
-      "nama_lokasi": "Kompleks Yayasan Pahang, Kuantan",
-      "pin_lokasi": "https://maps.google.com/?q=Kompleks+Yayasan+Pahang,Kuantan,Pahang",
-      "tarikh": "2026-12-21",
-      "masa": "11:00 - 15:00",
-      "kehadiran": "10 Hadir",
-      "ringkasan": "Bengkel praktikal KaryaTech bersama Yayasan Pahang dan komuniti peniaga bagi meneroka penyelesaian digital, automasi AI, dan pembangunan produk berimpak.",
-      "banner": "https://karyatechmy.github.io/assets/img/events/b-21-12-2026.jpg",
-      "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/karyatech-workshop-yayasan-pahang",
-      "speakers": [
-        {
-          "speaker_id": "maui-sabily-3ec136",
-          "name": "Maui Sabily",
-          "title": "MOSC",
-          "bio": "Wakil Open Source",
-          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwOLewRtNxhlN2-BgnpT9lmT07EmIpAB0mTcmKwoejqQ&s=10",
-          "speaker_type": "SPEAKER",
-          "presentation_title": "Panel",
-          "presentation_description": "",
-          "presentation_slide_url": "",
-          "presentation_video_url": "",
-          "poster_url": ""
-        },
-        {
-          "speaker_id": "engku-helmy-63cb75",
-          "name": "Engku Helmy",
-          "title": "Host",
-          "bio": "Rebuilding the boring expertise with artificial intelligence",
-          "image_url": "https://imgstore.org/a/6pb0nduekj9f",
-          "speaker_type": "SPEAKER",
-          "presentation_title": "Panel",
-          "presentation_description": "",
-          "presentation_slide_url": "",
-          "presentation_video_url": "",
-          "poster_url": ""
-        }
-      ]
-    },
     {
       "id": "meetup-meet-grill-1st",
       "status": "active",
@@ -208,6 +167,47 @@
           "title": "MOSC",
           "bio": "Penghulu Open Source Malaysia",
           "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdRyJImiw2Q0K3b0Y9O0Hd-tMbk5U7zWRTEronFE8dzA&s=10",
+          "speaker_type": "SPEAKER",
+          "presentation_title": "Panel",
+          "presentation_description": "",
+          "presentation_slide_url": "",
+          "presentation_video_url": "",
+          "poster_url": ""
+        },
+        {
+          "speaker_id": "engku-helmy-63cb75",
+          "name": "Engku Helmy",
+          "title": "Host",
+          "bio": "Rebuilding the boring expertise with artificial intelligence",
+          "image_url": "https://imgstore.org/a/6pb0nduekj9f",
+          "speaker_type": "SPEAKER",
+          "presentation_title": "Panel",
+          "presentation_description": "",
+          "presentation_slide_url": "",
+          "presentation_video_url": "",
+          "poster_url": ""
+        }
+      ]
+    },
+    {
+      "id": "karyatech-workshop-yayasan-pahang",
+      "status": "active",
+      "nama_event": "Workshop: KaryaTech With Yayasan Pahang",
+      "nama_lokasi": "Kompleks Yayasan Pahang, Kuantan",
+      "pin_lokasi": "https://maps.google.com/?q=Kompleks+Yayasan+Pahang,Kuantan,Pahang",
+      "tarikh": "2026-12-21",
+      "masa": "11:00 - 15:00",
+      "kehadiran": "10 Hadir",
+      "ringkasan": "Bengkel praktikal KaryaTech bersama Yayasan Pahang dan komuniti peniaga bagi meneroka penyelesaian digital, automasi AI, dan pembangunan produk berimpak.",
+      "banner": "https://karyatechmy.github.io/assets/img/events/b-21-12-2026.jpg",
+      "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/karyatech-workshop-yayasan-pahang",
+      "speakers": [
+        {
+          "speaker_id": "maui-sabily-3ec136",
+          "name": "Maui Sabily",
+          "title": "MOSC",
+          "bio": "Wakil Open Source",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwOLewRtNxhlN2-BgnpT9lmT07EmIpAB0mTcmKwoejqQ&s=10",
           "speaker_type": "SPEAKER",
           "presentation_title": "Panel",
           "presentation_description": "",
