@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-21T15:04:18.273Z",
+  "updated_at": "2026-12-21T16:59:38.581Z",
   "summary": {
-    "total": 75,
+    "total": 76,
     "confirmed": 60,
-    "maybe": 12,
+    "maybe": 13,
     "not_going": 3
   },
   "rate_limit": {
     "limit_per_day": 24,
     "min_interval_seconds": 3600,
-    "remaining_today": 10,
-    "next_allowed_at": "2026-12-21T16:04:18.273Z"
+    "remaining_today": 23,
+    "next_allowed_at": "2026-12-21T17:59:38.581Z"
   },
   "events": [
     {
@@ -756,6 +756,13 @@
       "organization": "",
       "rsvp_status": "confirmed",
       "updated_at": "2026-12-21T05:07:45.665Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-1st",
+      "attendee_name": "Nurul Syafriza",
+      "organization": "",
+      "rsvp_status": "maybe",
+      "updated_at": "2026-12-21T16:24:40.813Z"
     }
   ]
 }
