@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-21T16:59:38.581Z",
+  "updated_at": "2026-12-21T19:03:08.464Z",
   "summary": {
-    "total": 76,
-    "confirmed": 60,
+    "total": 77,
+    "confirmed": 61,
     "maybe": 13,
     "not_going": 3
   },
   "rate_limit": {
     "limit_per_day": 24,
     "min_interval_seconds": 3600,
-    "remaining_today": 23,
-    "next_allowed_at": "2026-12-21T17:59:38.581Z"
+    "remaining_today": 22,
+    "next_allowed_at": "2026-12-21T20:03:08.464Z"
   },
   "events": [
     {
@@ -22,7 +22,7 @@
       "pin_lokasi": "https://maps.google.com/?q=1+Powerhouse,Bandar+Utama,Petaling+Jaya",
       "tarikh": "2026-12-22",
       "masa": "11:00 - 16:15",
-      "kehadiran": "50 Hadir / 80 maks",
+      "kehadiran": "51 Hadir / 80 maks",
       "ringkasan": "Sesi perjumpaan rasmi pertama komuniti KaryaTech bersama wakil MOSC, komuniti sumber terbuka, dan rakan industri untuk membincangkan hala tuju Vibe-to-Value Pipeline.",
       "banner": "https://drive.google.com/thumbnail?id=1FL_zzNy1E3ro8kg8XWn9sSyrgjLDDfdr&sz=w1000",
       "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/meetup-meet-grill-1st",
@@ -763,6 +763,13 @@
       "organization": "",
       "rsvp_status": "maybe",
       "updated_at": "2026-12-21T16:24:40.813Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-1st",
+      "attendee_name": "Zillion Wong",
+      "organization": "",
+      "rsvp_status": "confirmed",
+      "updated_at": "2026-12-21T17:09:09.814Z"
     }
   ]
 }
