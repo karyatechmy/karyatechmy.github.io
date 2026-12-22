@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2026-12-22T07:26:30.630Z",
+  "updated_at": "2026-12-22T09:01:52.854Z",
   "summary": {
     "total": 81,
     "confirmed": 64,
@@ -10,10 +10,92 @@
   "rate_limit": {
     "limit_per_day": 24,
     "min_interval_seconds": 3600,
-    "remaining_today": 16,
-    "next_allowed_at": "2026-12-22T08:26:30.630Z"
+    "remaining_today": 15,
+    "next_allowed_at": "2026-12-22T10:01:52.854Z"
   },
   "events": [
+    {
+      "id": "nadi-kerteh-5-kelas-cuti-sekolah",
+      "status": "active",
+      "nama_event": "Workshop: NADI KERTEH 5  KELAS CUTI SEKOLAH",
+      "nama_lokasi": "NADI Felda Kerteh 5",
+      "pin_lokasi": "https://share.google/ZdW3J0mtIVvv83abm",
+      "tarikh": "2026-12-28",
+      "masa": "09:00 - 13:00",
+      "kehadiran": "0 Hadir / 20 maks",
+      "ringkasan": "Nak Tambah Pelanggan Bisnes Dari Rumah? Jom Bina Landing Page Sendiri! 🚀\n\nKhas untuk penduduk, peniaga kecil & usahawan di Felda Kerteh 5 — pelajari cara membina laman jualan yang ada gambar produk, harga dan terus masuk WhatsApp pelanggan menggunakan AI, diterbitkan percuma di GitHub Pages.\n\nCuti Sekolah Lebih Bermanfaat — Anak Belajar Bina Game Sendiri! 🎮🧠\n\nAjak anak-anak & pelajar di Felda Kerteh 5 sertai bengkel praktikal membina permainan HTML5 menggunakan AI secara PERCUMA di NADI Felda Kerteh 5. Dari idea kreatif hingga terbit dalam talian!",
+      "banner": "https://drive.google.com/thumbnail?id=11YEV3jfplhL76vEC4YXh4r89zRr7X_Jc&sz=w1000",
+      "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/nadi-kerteh-5-kelas-cuti-sekolah",
+      "speakers": [
+        {
+          "speaker_id": "maui-sabily-3ec136",
+          "name": "Maui Sabily",
+          "title": "MOSC",
+          "bio": "Wakil Open Source",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwOLewRtNxhlN2-BgnpT9lmT07EmIpAB0mTcmKwoejqQ&s=10",
+          "speaker_type": "SPEAKER",
+          "presentation_title": "Panel",
+          "presentation_description": "",
+          "presentation_slide_url": "",
+          "presentation_video_url": "",
+          "poster_url": ""
+        },
+        {
+          "speaker_id": "engku-helmy-63cb75",
+          "name": "Engku Helmy",
+          "title": "Host",
+          "bio": "Rebuilding the boring expertise with artificial intelligence",
+          "image_url": "https://imgstore.org/a/6pb0nduekj9f",
+          "speaker_type": "SPEAKER",
+          "presentation_title": "Panel",
+          "presentation_description": "",
+          "presentation_slide_url": "",
+          "presentation_video_url": "",
+          "poster_url": ""
+        }
+      ]
+    },
+    {
+      "id": "meetup-meet-grill-2nd",
+      "status": "active",
+      "nama_event": "KaryaTech Meetup : Meet & Grill Vibe Coder",
+      "nama_lokasi": "Taming Tech",
+      "pin_lokasi": "https://maps.app.goo.gl/fQnXYFttsioACFcG9",
+      "tarikh": "2027-01-20",
+      "masa": "10:00 - 16:30",
+      "kehadiran": "0 Hadir / 30 maks",
+      "ringkasan": "Pengesahan akan datang...",
+      "banner": "https://lh3.googleusercontent.com/d/1jEIiGOJb7l4ZOGnq5kuXR7i8VIqtxGP8=w1000?authuser=0",
+      "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/meetup-meet-grill-2nd",
+      "speakers": [
+        {
+          "speaker_id": "linux-malaysia-be5232",
+          "name": "Linux Malaysia",
+          "title": "MOSC",
+          "bio": "Penghulu Open Source Malaysia",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdRyJImiw2Q0K3b0Y9O0Hd-tMbk5U7zWRTEronFE8dzA&s=10",
+          "speaker_type": "SPEAKER",
+          "presentation_title": "Panel",
+          "presentation_description": "",
+          "presentation_slide_url": "",
+          "presentation_video_url": "",
+          "poster_url": ""
+        },
+        {
+          "speaker_id": "engku-helmy-63cb75",
+          "name": "Engku Helmy",
+          "title": "Host",
+          "bio": "Rebuilding the boring expertise with artificial intelligence",
+          "image_url": "https://imgstore.org/a/6pb0nduekj9f",
+          "speaker_type": "SPEAKER",
+          "presentation_title": "Panel",
+          "presentation_description": "",
+          "presentation_slide_url": "",
+          "presentation_video_url": "",
+          "poster_url": ""
+        }
+      ]
+    },
     {
       "id": "meetup-meet-grill-1st",
       "status": "active",
@@ -98,88 +180,6 @@
           "title": "Panel - Business Strategist | Investor",
           "bio": "",
           "image_url": "https://imgstore.org/a/6pb12rofqcfp",
-          "speaker_type": "SPEAKER",
-          "presentation_title": "Panel",
-          "presentation_description": "",
-          "presentation_slide_url": "",
-          "presentation_video_url": "",
-          "poster_url": ""
-        }
-      ]
-    },
-    {
-      "id": "nadi-kerteh-5-kelas-cuti-sekolah",
-      "status": "active",
-      "nama_event": "Workshop: NADI KERTEH 5  KELAS CUTI SEKOLAH",
-      "nama_lokasi": "NADI Felda Kerteh 5",
-      "pin_lokasi": "https://share.google/ZdW3J0mtIVvv83abm",
-      "tarikh": "2026-12-28",
-      "masa": "09:00 - 13:00",
-      "kehadiran": "0 Hadir / 20 maks",
-      "ringkasan": "Nak Tambah Pelanggan Bisnes Dari Rumah? Jom Bina Landing Page Sendiri! 🚀\n\nKhas untuk penduduk, peniaga kecil & usahawan di Felda Kerteh 5 — pelajari cara membina laman jualan yang ada gambar produk, harga dan terus masuk WhatsApp pelanggan menggunakan AI, diterbitkan percuma di GitHub Pages.\n\nCuti Sekolah Lebih Bermanfaat — Anak Belajar Bina Game Sendiri! 🎮🧠\n\nAjak anak-anak & pelajar di Felda Kerteh 5 sertai bengkel praktikal membina permainan HTML5 menggunakan AI secara PERCUMA di NADI Felda Kerteh 5. Dari idea kreatif hingga terbit dalam talian!",
-      "banner": "https://drive.google.com/thumbnail?id=11YEV3jfplhL76vEC4YXh4r89zRr7X_Jc&sz=w1000",
-      "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/nadi-kerteh-5-kelas-cuti-sekolah",
-      "speakers": [
-        {
-          "speaker_id": "maui-sabily-3ec136",
-          "name": "Maui Sabily",
-          "title": "MOSC",
-          "bio": "Wakil Open Source",
-          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwOLewRtNxhlN2-BgnpT9lmT07EmIpAB0mTcmKwoejqQ&s=10",
-          "speaker_type": "SPEAKER",
-          "presentation_title": "Panel",
-          "presentation_description": "",
-          "presentation_slide_url": "",
-          "presentation_video_url": "",
-          "poster_url": ""
-        },
-        {
-          "speaker_id": "engku-helmy-63cb75",
-          "name": "Engku Helmy",
-          "title": "Host",
-          "bio": "Rebuilding the boring expertise with artificial intelligence",
-          "image_url": "https://imgstore.org/a/6pb0nduekj9f",
-          "speaker_type": "SPEAKER",
-          "presentation_title": "Panel",
-          "presentation_description": "",
-          "presentation_slide_url": "",
-          "presentation_video_url": "",
-          "poster_url": ""
-        }
-      ]
-    },
-    {
-      "id": "meetup-meet-grill-2nd",
-      "status": "active",
-      "nama_event": "KaryaTech Meetup : Meet & Grill Vibe Coder",
-      "nama_lokasi": "Taming Tech",
-      "pin_lokasi": "https://maps.app.goo.gl/fQnXYFttsioACFcG9",
-      "tarikh": "2027-01-20",
-      "masa": "10:00 - 16:30",
-      "kehadiran": "0 Hadir / 30 maks",
-      "ringkasan": "Pengesahan akan datang...",
-      "banner": "https://lh3.googleusercontent.com/d/1jEIiGOJb7l4ZOGnq5kuXR7i8VIqtxGP8=w1000?authuser=0",
-      "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/meetup-meet-grill-2nd",
-      "speakers": [
-        {
-          "speaker_id": "linux-malaysia-be5232",
-          "name": "Linux Malaysia",
-          "title": "MOSC",
-          "bio": "Penghulu Open Source Malaysia",
-          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdRyJImiw2Q0K3b0Y9O0Hd-tMbk5U7zWRTEronFE8dzA&s=10",
-          "speaker_type": "SPEAKER",
-          "presentation_title": "Panel",
-          "presentation_description": "",
-          "presentation_slide_url": "",
-          "presentation_video_url": "",
-          "poster_url": ""
-        },
-        {
-          "speaker_id": "engku-helmy-63cb75",
-          "name": "Engku Helmy",
-          "title": "Host",
-          "bio": "Rebuilding the boring expertise with artificial intelligence",
-          "image_url": "https://imgstore.org/a/6pb0nduekj9f",
           "speaker_type": "SPEAKER",
           "presentation_title": "Panel",
           "presentation_description": "",
