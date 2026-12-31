@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-30T22:52:53.040Z",
+  "updated_at": "2026-12-31T01:16:06.721Z",
   "summary": {
-    "total": 82,
-    "confirmed": 65,
-    "maybe": 14,
+    "total": 87,
+    "confirmed": 68,
+    "maybe": 16,
     "not_going": 3
   },
   "rate_limit": {
     "limit_per_day": 24,
     "min_interval_seconds": 3600,
-    "remaining_today": 19,
-    "next_allowed_at": "2026-12-30T23:52:53.040Z"
+    "remaining_today": 18,
+    "next_allowed_at": "2026-12-31T02:16:06.721Z"
   },
   "events": [
     {
@@ -22,7 +22,7 @@
       "pin_lokasi": "https://maps.app.goo.gl/fQnXYFttsioACFcG9",
       "tarikh": "2027-01-20",
       "masa": "10:00 - 16:30",
-      "kehadiran": "1 Hadir / 30 maks",
+      "kehadiran": "4 Hadir / 30 maks",
       "ringkasan": "Pengesahan akan datang...",
       "banner": "https://lh3.googleusercontent.com/d/1jEIiGOJb7l4ZOGnq5kuXR7i8VIqtxGP8=w1000?authuser=0",
       "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/meetup-meet-grill-2nd",
@@ -805,6 +805,41 @@
       "organization": "",
       "rsvp_status": "confirmed",
       "updated_at": "2026-12-30T01:11:11.401Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-2nd",
+      "attendee_name": "Hasan Khair Adzman",
+      "organization": "",
+      "rsvp_status": "confirmed",
+      "updated_at": "2026-12-31T00:21:01.430Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-2nd",
+      "attendee_name": "Zahin Does",
+      "organization": "",
+      "rsvp_status": "confirmed",
+      "updated_at": "2026-12-31T00:24:19.261Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-2nd",
+      "attendee_name": "Hj Saidy",
+      "organization": "",
+      "rsvp_status": "confirmed",
+      "updated_at": "2026-12-31T00:27:50.190Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-2nd",
+      "attendee_name": "Nurul Syafriza",
+      "organization": "",
+      "rsvp_status": "maybe",
+      "updated_at": "2026-12-31T00:52:34.894Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-2nd",
+      "attendee_name": "wira merican",
+      "organization": "",
+      "rsvp_status": "maybe",
+      "updated_at": "2026-12-31T01:12:38.693Z"
     }
   ]
 }
