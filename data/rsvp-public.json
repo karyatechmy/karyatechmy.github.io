@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-31T05:09:44.011Z",
+  "updated_at": "2026-12-31T07:28:39.823Z",
   "summary": {
-    "total": 92,
-    "confirmed": 73,
+    "total": 94,
+    "confirmed": 75,
     "maybe": 16,
     "not_going": 3
   },
   "rate_limit": {
     "limit_per_day": 24,
     "min_interval_seconds": 3600,
-    "remaining_today": 15,
-    "next_allowed_at": "2026-12-31T06:09:44.011Z"
+    "remaining_today": 14,
+    "next_allowed_at": "2026-12-31T08:28:39.823Z"
   },
   "events": [
     {
@@ -22,7 +22,7 @@
       "pin_lokasi": "https://maps.app.goo.gl/fQnXYFttsioACFcG9",
       "tarikh": "2027-01-20",
       "masa": "10:00 - 16:30",
-      "kehadiran": "9 Hadir / 30 maks",
+      "kehadiran": "11 Hadir / 30 maks",
       "ringkasan": "Pengesahan akan datang...",
       "banner": "https://lh3.googleusercontent.com/d/1jEIiGOJb7l4ZOGnq5kuXR7i8VIqtxGP8=w1000?authuser=0",
       "link_rsvp": "https://karyatechmy.github.io/RSVP/#/event/meetup-meet-grill-2nd",
@@ -875,6 +875,20 @@
       "organization": "",
       "rsvp_status": "confirmed",
       "updated_at": "2026-12-31T02:49:33.387Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-2nd",
+      "attendee_name": "HUSSIN KHAN",
+      "organization": "",
+      "rsvp_status": "confirmed",
+      "updated_at": "2026-12-31T06:11:44.559Z"
+    },
+    {
+      "event_id": "meetup-meet-grill-2nd",
+      "attendee_name": "Mohd Shaiza Ibrahim",
+      "organization": "",
+      "rsvp_status": "confirmed",
+      "updated_at": "2026-12-31T06:21:21.006Z"
     }
   ]
 }
